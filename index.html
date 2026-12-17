@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CampusFind — IIIT Bhopal · Lost &amp; Found Registry</title>
 
-  <!-- Google Fonts: Instrument Serif (Editorial), Plus Jakarta Sans (UI), JetBrains Mono (Case IDs & Metadata) -->
+  <!-- Google Fonts: Instrument Serif (Display), Plus Jakarta Sans (UI), JetBrains Mono (Case IDs & Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -29,25 +29,30 @@
               soft: '#EFECE4',
             },
             ink: {
-              DEFAULT: '#121417',
-              muted: '#5A5E66',
-              subtle: '#8A8E96',
+              DEFAULT: '#141413',
+              muted: '#5A5853',
+              subtle: '#8B8880',
             },
-            cobalt: {
-              DEFAULT: '#2563EB',
-              dark: '#1D4ED8',
-              soft: '#EFF6FF',
+            lost: {
+              DEFAULT: '#E04F26',
+              dark: '#C53F1A',
+              soft: '#FEF2EE',
             },
-            stamp: {
-              lost: '#E11D48',
-              found: '#059669',
-              reunited: '#D97706',
+            found: {
+              DEFAULT: '#137A56',
+              dark: '#0E6043',
+              soft: '#ECFDF5',
+            },
+            match: {
+              DEFAULT: '#D97706',
+              dark: '#B45309',
+              soft: '#FFFBEB',
             }
           },
           boxShadow: {
-            'ticket': '0 2px 10px -2px rgba(18, 20, 23, 0.05), 0 1px 3px rgba(18, 20, 23, 0.04)',
-            'ticket-hover': '0 20px 36px -12px rgba(18, 20, 23, 0.14), 0 4px 12px -2px rgba(37, 99, 235, 0.08)',
-            'dock': '0 10px 30px -5px rgba(18, 20, 23, 0.18), 0 4px 12px -2px rgba(18, 20, 23, 0.08)',
+            'ticket': '0 2px 10px -2px rgba(20, 20, 19, 0.05), 0 1px 3px rgba(20, 20, 19, 0.04)',
+            'ticket-hover': '0 20px 36px -12px rgba(20, 20, 19, 0.14), 0 4px 12px -2px rgba(224, 79, 38, 0.08)',
+            'dock': '0 10px 30px -5px rgba(20, 20, 19, 0.18), 0 4px 12px -2px rgba(20, 20, 19, 0.08)',
           }
         }
       }
@@ -70,8 +75,8 @@
 
     body {
       background-color: #F6F5F0;
-      color: #121417;
-      background-image: radial-gradient(rgba(18, 20, 23, 0.035) 1px, transparent 1px);
+      color: #141413;
+      background-image: radial-gradient(rgba(20, 20, 19, 0.038) 1px, transparent 1px);
       background-size: 24px 24px;
     }
 
@@ -106,15 +111,15 @@
     /* Subtle Barcode Strip */
     .barcode-strip {
       height: 14px;
-      width: 84px;
+      width: 82px;
       opacity: 0.42;
       background: repeating-linear-gradient(
         90deg,
-        #121417 0px, #121417 2px,
+        #141413 0px, #141413 2px,
         transparent 2px, transparent 4px,
-        #121417 4px, #121417 5px,
+        #141413 4px, #141413 5px,
         transparent 5px, transparent 8px,
-        #121417 8px, #121417 11px,
+        #141413 8px, #141413 11px,
         transparent 11px, transparent 13px
       );
     }
@@ -129,11 +134,9 @@
       width: max-content;
       animation: tickerScroll 34s linear infinite;
     }
-    .ticker-track:hover {
-      animation-play-state: paused;
-    }
+    .ticker-track:hover { animation-play-state: paused; }
 
-    /* Swiggy-Grade Rolling Search Placeholder */
+    /* Swiggy-Style Vertical Rolling Search Placeholder */
     @keyframes rollIn {
       0% { opacity: 0; transform: translateY(14px); }
       100% { opacity: 1; transform: translateY(0); }
@@ -142,10 +145,10 @@
       0% { opacity: 1; transform: translateY(0); }
       100% { opacity: 0; transform: translateY(-14px); }
     }
-    .placeholder-enter { animation: rollIn 0.38s var(--smooth) forwards; }
-    .placeholder-exit { animation: rollOut 0.26s ease forwards; }
+    .placeholder-enter { animation: rollIn 0.36s var(--smooth) forwards; }
+    .placeholder-exit { animation: rollOut 0.24s ease forwards; }
 
-    /* Staggered Card Spring Cascade */
+    /* Staggered Spring Card Entrance */
     @keyframes cardCascade {
       0% { opacity: 0; transform: translateY(20px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -165,7 +168,7 @@
       animation: shimmerSweep 1.15s infinite linear;
     }
 
-    /* Ticket 3D Tilt + Light Glint (Desktop) */
+    /* Desktop 3D Subtle Tilt + Light Glint */
     .ticket-card {
       transform-style: preserve-3d;
       transition: transform 0.28s var(--smooth), box-shadow 0.28s ease, border-color 0.25s ease;
@@ -189,23 +192,23 @@
     }
     .btn-spring:active { transform: scale(0.95); }
 
-    /* Watch / Signal Boost Pop + Radar Ring + Floating +1 */
+    /* Boost / Eye Radar Ring + Floating +1 */
     @keyframes watchPop {
       0% { transform: scale(1); }
-      45% { transform: scale(1.18); }
+      45% { transform: scale(1.16); }
       100% { transform: scale(1); }
     }
     .animate-watch-pop { animation: watchPop 0.36s var(--spring); }
 
     @keyframes radarRing {
-      0% { transform: scale(0.8); opacity: 0.75; }
+      0% { transform: scale(0.82); opacity: 0.8; }
       100% { transform: scale(1.9); opacity: 0; }
     }
     .radar-ring {
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      border: 2px solid #2563EB;
+      border: 2px solid #D97706;
       pointer-events: none;
       animation: radarRing 0.55s var(--smooth) forwards;
     }
@@ -222,7 +225,7 @@
       font-family: "JetBrains Mono", monospace;
       font-weight: 700;
       font-size: 11px;
-      color: #2563EB;
+      color: #D97706;
       animation: floatPlus 0.65s var(--smooth) forwards;
     }
 
@@ -240,18 +243,27 @@
       .modal-panel-anim { animation: modalSpringPop 0.32s var(--spring) forwards; }
     }
 
-    /* Physical Rubber Stamp Slam Animation */
+    /* Physical Rubber Stamp Slam */
     @keyframes stampSlam {
       0% { opacity: 0; transform: scale(2.6) rotate(-18deg); }
       60% { opacity: 1; transform: scale(0.92) rotate(-6deg); }
       80% { transform: scale(1.04) rotate(-8deg); }
       100% { opacity: 1; transform: scale(1) rotate(-7deg); }
     }
-    .animate-stamp-slam {
-      animation: stampSlam 0.52s var(--spring) forwards;
+    .animate-stamp-slam { animation: stampSlam 0.52s var(--spring) forwards; }
+
+    /* Inline Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: spin 0.65s linear infinite;
     }
 
-    /* Respect prefers-reduced-motion cleanly */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -263,67 +275,65 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col pb-24 md:pb-0 selection:bg-blue-100 selection:text-cobalt">
+<body class="font-sans antialiased min-h-screen flex flex-col pb-24 md:pb-0 selection:bg-amber-100 selection:text-ink">
 
   <!-- ==================== CONFETTI CANVAS OVERLAY ==================== -->
   <canvas id="confettiCanvas" class="fixed inset-0 z-[90] pointer-events-none hidden"></canvas>
 
   <!-- ==================== RUBBER STAMP CELEBRATION OVERLAY ==================== -->
   <div id="stampOverlay" class="fixed inset-0 z-[85] pointer-events-none hidden flex items-center justify-center p-4 bg-ink/10 backdrop-blur-[1px]">
-    <div id="stampBox" class="animate-stamp-slam bg-paper-card/95 border-4 border-stamp-reunited text-stamp-reunited rounded-2xl px-8 py-5 shadow-2xl text-center">
+    <div id="stampBox" class="animate-stamp-slam bg-paper-card/95 border-4 border-found text-found rounded-2xl px-8 py-5 shadow-2xl text-center">
       <div class="font-mono text-[11px] uppercase tracking-[0.28em] font-bold opacity-80 mb-1">IIIT BHOPAL REGISTRY</div>
-      <div id="stampMainText" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-widest uppercase border-y-2 border-stamp-reunited/40 py-1.5">
-        REUNITED ✓
+      <div id="stampMainText" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-widest uppercase border-y-2 border-found/40 py-1.5">
+        REUNITED
       </div>
       <div id="stampSubText" class="font-sans text-xs font-semibold text-ink-muted mt-2">
-        Case closed &amp; archived with care
+        Case closed &amp; archived
       </div>
     </div>
   </div>
 
-  <!-- ==================== EDITORIAL LIVE REUNION TICKER ==================== -->
+  <!-- ==================== LIVE REUNION TICKER ==================== -->
   <div class="bg-ink text-paper-canvas border-b border-ink/80 overflow-hidden py-2 text-[11px] sm:text-xs font-mono">
-    <div id="reunionTicker" class="ticker-track items-center gap-8 px-4">
-      <!-- Populated via JS -->
-    </div>
+    <div id="reunionTicker" class="ticker-track items-center gap-8 px-4"></div>
   </div>
 
   <!-- ==================== STICKY EDITORIAL HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-paper-canvas/90 backdrop-blur-md border-b border-paper-line">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Left: Architectural Brand Mark -->
-      <a href="#top" id="brandHomeLink" class="flex items-center gap-3 group min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-ink text-paper-canvas flex items-center justify-center shrink-0 shadow-sm group-hover:bg-cobalt transition-colors">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-3 group min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-ink text-paper-canvas flex items-center justify-center shrink-0 shadow-sm group-hover:bg-lost transition-colors">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
           </svg>
         </div>
         <div class="min-w-0 leading-tight">
           <div class="flex items-center gap-1.5">
-            <span id="headerAppName" class="text-base sm:text-lg font-extrabold tracking-tight text-ink">CampusFind</span>
-            <span class="hidden sm:inline-block font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-paper-soft border border-paper-line text-ink-muted">ARCHIVE</span>
+            <span class="text-base sm:text-lg font-extrabold tracking-tight text-ink">CampusFind</span>
+            <span class="hidden sm:inline-block font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-paper-soft border border-paper-line text-ink-muted">IIIT BHOPAL</span>
           </div>
-          <p id="headerCollegeName" class="text-[11px] font-mono text-ink-muted truncate">IIIT Bhopal · Lost &amp; Found</p>
+          <p class="text-[11px] font-mono text-ink-muted truncate">Lost Property Registry</p>
         </div>
       </a>
 
-      <!-- Right: Mode Pill + Magnetic Primary Report CTA -->
+      <!-- Right: Live Status Pill + Magnetic Report CTA -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <button
           type="button"
           id="modeBadgeBtn"
           class="btn-spring inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold border border-paper-line bg-paper-card text-ink-muted hover:border-ink/30 cursor-pointer"
-          title="Backend sync mode"
+          title="Connection status"
         >
-          <span id="modeDot" class="w-2 h-2 rounded-full bg-stamp-reunited animate-pulse shrink-0"></span>
-          <span id="modeText" class="hidden sm:inline">Demo Mode · Local</span>
-          <span id="modeTextShort" class="sm:hidden">Demo</span>
+          <span id="modeDot" class="w-2 h-2 rounded-full bg-match animate-pulse shrink-0"></span>
+          <span id="modeText" class="hidden sm:inline">Preview Mode (Local)</span>
+          <span id="modeTextShort" class="sm:hidden">Preview</span>
         </button>
 
         <button
           type="button"
           id="magneticReportBtn"
-          class="btn-spring inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-dark text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer will-change-transform"
+          class="btn-spring inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-ink hover:bg-lost text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer will-change-transform"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -337,25 +347,25 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main id="top" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-12 space-y-7">
 
-    <!-- 1. EDITORIAL HERO + ROLLING SEARCH BAR -->
+    <!-- 1. EDITORIAL HERO + FLOATING ROLLING SEARCH BAR -->
     <section class="max-w-3xl mx-auto text-center space-y-5">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-card border border-paper-line shadow-xs text-[11px] font-mono text-ink-muted">
-        <span class="w-1.5 h-1.5 rounded-full bg-stamp-found animate-pulse"></span>
-        <span>OFFICIAL STUDENT LOST PROPERTY DESK · <span id="heroTotalCases">0</span> CASES LOGGED</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-found animate-pulse"></span>
+        <span>IIIT BHOPAL STUDENT DESK · <span id="heroTotalCases">0</span> CLAIM SLIPS</span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.12]">
         Lost on campus? Let&rsquo;s bring it
-        <span class="font-serif italic font-normal text-cobalt text-4xl sm:text-6xl">home</span>.
+        <span class="font-serif italic font-normal text-lost text-4xl sm:text-6xl">home</span>.
       </h1>
 
       <p class="text-sm sm:text-base text-ink-muted max-w-xl mx-auto leading-relaxed">
-        Every report becomes a verifiable claim slip. Smart matching automatically connects Lost &amp; Found reports across <span id="heroCollegeInline" class="font-semibold text-ink">IIIT Bhopal</span>.
+        Every report issues a numbered claim slip. Our Smart Match engine automatically pairs Lost &amp; Found reports across <span class="font-semibold text-ink">IIIT Bhopal</span>.
       </p>
 
       <!-- Floating Search Bar with Rolling Vertical Placeholder -->
       <div class="relative max-w-2xl mx-auto pt-1">
-        <div class="relative bg-paper-card rounded-2xl border border-paper-line shadow-ticket focus-within:border-cobalt focus-within:ring-4 focus-within:ring-cobalt/10 transition-all">
+        <div class="relative bg-paper-card rounded-2xl border border-paper-line shadow-ticket focus-within:border-ink focus-within:ring-4 focus-within:ring-ink/10 transition-all">
           <div class="pointer-events-none absolute inset-y-0 left-0 pl-4 flex items-center text-ink-subtle">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
@@ -364,7 +374,7 @@
 
           <div id="rollingPlaceholderWrap" class="pointer-events-none absolute inset-y-0 left-12 right-12 flex items-center overflow-hidden">
             <span id="rollingPlaceholderText" class="text-sm sm:text-base text-ink-subtle font-medium truncate placeholder-enter">
-              Search 'Casio fx-991EX'...
+              Search 'AirPods'...
             </span>
           </div>
 
@@ -394,26 +404,27 @@
 
     <!-- 2. CAMPUS ZONE RADAR STRIP -->
     <section id="zonesSection" class="space-y-2.5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">Campus Zone Radar</span>
-          <span id="smartMatchGlobalBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cobalt-soft text-cobalt font-mono text-[10px] font-bold border border-cobalt/20">
-            ⚡ <span id="smartMatchGlobalCount">0</span> Smart Matches Active
-          </span>
+          <button
+            type="button"
+            id="smartMatchGlobalBadge"
+            class="hidden btn-spring inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-match-soft text-match-dark font-mono text-[10px] font-bold border border-match/30 cursor-pointer"
+          >
+            ⚡ <span id="smartMatchGlobalCount">0</span> Smart Match Active
+          </button>
         </div>
-        <button type="button" id="resetAllFiltersBtn" class="hidden font-mono text-[11px] font-bold text-cobalt hover:underline cursor-pointer">
+        <button type="button" id="resetAllFiltersBtn" class="hidden font-mono text-[11px] font-bold text-lost hover:underline cursor-pointer">
           Reset Filters
         </button>
       </div>
 
-      <div id="zoneRadarStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-        <!-- Populated via JS -->
-      </div>
+      <div id="zoneRadarStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
     </section>
 
     <!-- 3. ELASTIC SLIDING STATUS TABS + CATEGORY FILTER -->
     <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1 border-t border-paper-line">
-      <!-- Elastic Sliding Pill Tab Bar -->
       <div class="relative inline-flex items-center p-1 rounded-2xl bg-paper-soft border border-paper-line overflow-x-auto no-scrollbar max-w-full" id="elasticTabBar" role="tablist">
         <div id="elasticTabPill" class="absolute top-1 bottom-1 left-1 rounded-xl bg-paper-card shadow-sm border border-paper-line/70 pointer-events-none transition-all duration-300" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); width: 0px;"></div>
 
@@ -429,17 +440,13 @@
         <button type="button" data-tab="reunited" class="status-tab relative z-10 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-colors">
           Reunited <span class="tab-count ml-1 font-mono text-[11px] opacity-70" data-count="reunited">0</span>
         </button>
-        <button type="button" data-tab="watched" class="status-tab relative z-10 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-colors">
-          Watched <span class="tab-count ml-1 font-mono text-[11px] opacity-70" data-count="watched">0</span>
-        </button>
       </div>
 
-      <!-- Right Controls: Category Select + Count + Reset Demo -->
       <div class="flex flex-wrap items-center justify-between md:justify-end gap-2.5">
         <select
           id="categoryFilterSelect"
           aria-label="Filter by category"
-          class="px-3 py-2 rounded-xl bg-paper-card border border-paper-line text-xs sm:text-sm font-semibold text-ink focus:outline-none focus:border-cobalt cursor-pointer"
+          class="px-3 py-2 rounded-xl bg-paper-card border border-paper-line text-xs sm:text-sm font-semibold text-ink focus:outline-none focus:border-ink cursor-pointer"
         >
           <option value="All">All Categories</option>
         </select>
@@ -449,17 +456,15 @@
         <button
           type="button"
           id="resetDemoBtn"
-          class="hidden font-mono text-[11px] text-ink-subtle hover:text-cobalt underline decoration-dotted cursor-pointer"
+          class="hidden font-mono text-[11px] text-ink-subtle hover:text-lost underline decoration-dotted cursor-pointer"
         >
           Reset Demo
         </button>
       </div>
     </section>
 
-    <!-- 4. CLAIM TICKETS GRID (1 / 2 / 3 COLUMNS) -->
-    <section id="ticketsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" aria-live="polite">
-      <!-- Claim tickets or shimmer skeletons injected here -->
-    </section>
+    <!-- 4. CLAIM TICKETS GRID -->
+    <section id="ticketsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" aria-live="polite"></section>
 
     <!-- EMPTY STATE -->
     <section id="emptyState" class="hidden bg-paper-card rounded-3xl border border-dashed border-paper-line p-10 sm:p-14 text-center shadow-ticket">
@@ -470,13 +475,13 @@
       </div>
       <h3 class="text-lg font-extrabold text-ink">No claim slips match this view</h3>
       <p class="mt-1 text-sm text-ink-muted max-w-md mx-auto">
-        Try clearing your zone or category filter, or file a new claim slip so campus students can keep an eye out.
+        Clear your zone or category filter, or file a new claim slip so IIIT Bhopal students can keep an eye out.
       </p>
       <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
         <button type="button" id="emptyResetBtn" class="hidden btn-spring px-4 py-2.5 rounded-xl bg-paper-soft hover:bg-paper-line text-ink text-xs sm:text-sm font-bold cursor-pointer">
           Clear Filters
         </button>
-        <button type="button" id="emptyReportBtn" class="btn-spring inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-dark text-white text-xs sm:text-sm font-bold cursor-pointer">
+        <button type="button" id="emptyReportBtn" class="btn-spring inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-ink hover:bg-lost text-white text-xs sm:text-sm font-bold cursor-pointer">
           + Report an Item
         </button>
       </div>
@@ -489,50 +494,48 @@
       <div class="flex items-center gap-2 font-mono">
         <span class="font-bold text-ink">CampusFind</span>
         <span>·</span>
-        <span id="footerCollege">IIIT Bhopal</span>
+        <span>IIIT Bhopal</span>
         <span>·</span>
-        <span>Archival Lost Property Desk</span>
+        <span>Archival Lost Property Registry</span>
       </div>
       <p>Always verify ownership details &amp; meet in a public campus spot.</p>
     </div>
   </footer>
 
-  <!-- ==================== FLOATING GLASSMORPHIC MOBILE BOTTOM DOCK ==================== -->
-  <nav id="mobileBottomDock" class="md:hidden fixed bottom-3 inset-x-4 z-40 max-w-md mx-auto bg-paper-card/85 backdrop-blur-xl border border-paper-line/90 rounded-2xl shadow-dock px-2 py-1.5" aria-label="Mobile navigation">
+  <!-- ==================== STICKY MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav id="mobileBottomDock" class="md:hidden fixed bottom-3 inset-x-4 z-40 max-w-md mx-auto bg-paper-card/90 backdrop-blur-xl border border-paper-line rounded-2xl shadow-dock px-2 py-1.5" aria-label="Mobile navigation">
     <div class="grid grid-cols-4 items-center gap-1">
-      <button type="button" data-dock="browse" class="dock-btn btn-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-cobalt cursor-pointer">
+      <button type="button" data-dock="browse" class="dock-btn btn-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-ink cursor-pointer">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
         </svg>
         <span class="text-[10px] font-bold mt-0.5">Browse</span>
       </button>
 
-      <button type="button" data-dock="report" class="dock-btn btn-spring flex flex-col items-center justify-center py-1.5 rounded-xl bg-cobalt text-white shadow-sm cursor-pointer">
+      <button type="button" data-dock="report" class="dock-btn btn-spring flex flex-col items-center justify-center py-1.5 rounded-xl bg-lost text-white shadow-sm cursor-pointer">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
         </svg>
-        <span class="text-[10px] font-bold mt-0.5">Report</span>
+        <span class="text-[10px] font-bold mt-0.5">Report +</span>
       </button>
 
-      <button type="button" data-dock="zones" class="dock-btn btn-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted cursor-pointer">
+      <button type="button" data-dock="matches" class="dock-btn btn-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted cursor-pointer">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
         </svg>
-        <span class="text-[10px] font-bold mt-0.5">Zones</span>
+        <span class="text-[10px] font-bold mt-0.5">Matches</span>
       </button>
 
-      <button type="button" data-dock="watched" class="dock-btn btn-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted cursor-pointer">
+      <button type="button" data-dock="reunited" class="dock-btn btn-spring flex flex-col items-center justify-center py-1.5 rounded-xl text-ink-muted cursor-pointer">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span class="text-[10px] font-bold mt-0.5">Watched</span>
+        <span class="text-[10px] font-bold mt-0.5">Reunited</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== ITEM DETAIL MODAL (CLAIM SLIP VIEW) ==================== -->
+  <!-- ==================== ITEM DETAIL MODAL ==================== -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
     <div data-close-modal="detailModal" class="fixed inset-0 bg-ink/55 backdrop-blur-[2px]"></div>
     <div class="modal-panel-anim relative z-10 w-full sm:max-w-xl bg-paper-card rounded-t-3xl sm:rounded-3xl border border-paper-line shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
@@ -556,7 +559,7 @@
     <div class="modal-panel-anim relative z-10 w-full sm:max-w-3xl bg-paper-canvas rounded-t-3xl sm:rounded-3xl border border-paper-line shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 sm:px-6 py-4 bg-paper-card border-b border-paper-line flex items-center justify-between shrink-0">
         <div>
-          <div class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-cobalt uppercase tracking-wider">
+          <div class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-match-dark uppercase tracking-wider">
             <span>⚡ Smart Match Engine</span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-ink">Side-by-Side Claim Comparison</h2>
@@ -567,7 +570,7 @@
     </div>
   </div>
 
-  <!-- ==================== REPORT ITEM MODAL (BOTTOM SHEET ON MOBILE) ==================== -->
+  <!-- ==================== REPORT ITEM MODAL ==================== -->
   <div id="reportModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
     <div data-close-modal="reportModal" class="fixed inset-0 bg-ink/55 backdrop-blur-[2px]"></div>
     <div class="modal-panel-anim relative z-10 w-full sm:max-w-lg bg-paper-card rounded-t-3xl sm:rounded-3xl border border-paper-line shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
@@ -580,9 +583,9 @@
       </div>
 
       <form id="reportForm" class="overflow-y-auto flex-1 px-5 sm:px-6 py-5 space-y-4" novalidate>
-        <!-- Elastic Segmented Toggle -->
+        <!-- Elastic Lost / Found Toggle -->
         <div class="relative grid grid-cols-2 p-1 rounded-2xl bg-paper-soft border border-paper-line">
-          <div id="reportToggleSlider" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl bg-stamp-lost shadow-sm transition-all duration-300" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);"></div>
+          <div id="reportToggleSlider" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl bg-lost shadow-sm transition-all duration-300" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);"></div>
           <button type="button" id="typeLostBtn" class="relative z-10 py-2.5 text-xs sm:text-sm font-extrabold text-white transition-colors cursor-pointer">
             I Lost Something
           </button>
@@ -592,94 +595,91 @@
         </div>
         <input type="hidden" id="itemTypeInput" value="lost" />
 
-        <!-- Dynamic Helper Tip -->
-        <div id="reportTipBox" class="rounded-xl bg-cobalt-soft border border-cobalt/15 px-3.5 py-2.5 text-xs font-medium text-ink flex items-start gap-2">
-          <span class="font-mono font-bold text-cobalt">i</span>
+        <!-- Dynamic Tip -->
+        <div id="reportTipBox" class="rounded-xl bg-paper-soft border border-paper-line px-3.5 py-2.5 text-xs font-medium text-ink flex items-start gap-2">
+          <span class="font-mono font-bold text-lost">i</span>
           <span id="reportTipText">Include unique marks, colors, or exact room details so finders can verify it&rsquo;s yours.</span>
         </div>
 
         <!-- Title -->
         <div>
-          <label for="itemTitleInput" class="block text-xs font-bold text-ink mb-1">Item Title <span class="text-stamp-lost">*</span></label>
-          <input type="text" id="itemTitleInput" maxlength="80" required placeholder="e.g., Casio fx-991EX Scientific Calculator" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card text-sm font-medium text-ink focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-cobalt/15" />
+          <label for="itemTitleInput" class="block text-xs font-bold text-ink mb-1">Item Title <span class="text-lost">*</span></label>
+          <input type="text" id="itemTitleInput" maxlength="80" required placeholder="e.g., Casio fx-991EX Scientific Calculator" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card text-sm font-medium text-ink focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10" />
         </div>
 
-        <!-- Category, Zone, Date -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Category & Campus Zone -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="itemCategoryInput" class="block text-xs font-bold text-ink mb-1">Category <span class="text-stamp-lost">*</span></label>
-            <select id="itemCategoryInput" required class="w-full px-3 py-2.5 rounded-xl border border-paper-line bg-paper-card text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-cobalt"></select>
+            <label for="itemCategoryInput" class="block text-xs font-bold text-ink mb-1">Category <span class="text-lost">*</span></label>
+            <select id="itemCategoryInput" required class="w-full px-3 py-2.5 rounded-xl border border-paper-line bg-paper-card text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-ink"></select>
           </div>
           <div>
-            <label for="itemZoneInput" class="block text-xs font-bold text-ink mb-1">Campus Zone <span class="text-stamp-lost">*</span></label>
-            <select id="itemZoneInput" required class="w-full px-3 py-2.5 rounded-xl border border-paper-line bg-paper-card text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-cobalt"></select>
-          </div>
-          <div>
-            <label for="itemDateInput" class="block text-xs font-bold text-ink mb-1">Date <span class="text-stamp-lost">*</span></label>
-            <input type="date" id="itemDateInput" required class="w-full px-3 py-2.5 rounded-xl border border-paper-line bg-paper-card text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-cobalt" />
+            <label for="itemZoneInput" class="block text-xs font-bold text-ink mb-1">Campus Zone <span class="text-lost">*</span></label>
+            <select id="itemZoneInput" required class="w-full px-3 py-2.5 rounded-xl border border-paper-line bg-paper-card text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-ink"></select>
           </div>
         </div>
 
         <!-- Description -->
         <div>
-          <label for="itemDescInput" class="block text-xs font-bold text-ink mb-1">Description <span class="text-stamp-lost">*</span></label>
-          <textarea id="itemDescInput" rows="3" maxlength="500" required placeholder="Where exactly was it last seen? Any stickers, scratches, or identifying traits?" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card text-sm font-medium text-ink focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 resize-none"></textarea>
+          <label for="itemDescInput" class="block text-xs font-bold text-ink mb-1">Description <span class="text-lost">*</span></label>
+          <textarea id="itemDescInput" rows="3" maxlength="500" required placeholder="Where exactly was it last seen? Any stickers, scratches, or identifying traits?" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card text-sm font-medium text-ink focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10 resize-none"></textarea>
         </div>
 
-        <!-- Ownership Verification Challenge (Shown for Found Items) -->
-        <div id="verificationChallengeWrap" class="hidden rounded-2xl bg-emerald-50/70 border border-stamp-found/25 p-3.5 space-y-1.5">
-          <label for="verificationQuestionInput" class="block text-xs font-extrabold text-stamp-found">
-            🔒 Ownership Verification Question <span class="font-normal text-ink-muted">(optional)</span>
+        <!-- Sealed Ownership Verification Challenge (Found Items) -->
+        <div id="verificationChallengeWrap" class="hidden rounded-2xl bg-found-soft border border-found/25 p-3.5 space-y-1.5">
+          <label for="verificationQuestionInput" class="block text-xs font-extrabold text-found">
+            🔒 Hidden Detail Question <span class="font-normal text-ink-muted">(optional)</span>
           </label>
-          <input type="text" id="verificationQuestionInput" maxlength="140" placeholder="e.g., What sticker is on the back? or What is the lockscreen wallpaper?" class="w-full px-3 py-2 rounded-xl border border-stamp-found/30 bg-white text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-stamp-found" />
-          <p class="text-[11px] text-ink-muted">Displayed as a sealed challenge on the claim slip to prevent false claims.</p>
+          <input type="text" id="verificationQuestionInput" maxlength="140" placeholder="e.g., What sticker is inside the lid? or What is the lockscreen wallpaper?" class="w-full px-3 py-2 rounded-xl border border-found/30 bg-white text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-found" />
+          <p class="text-[11px] text-ink-muted">Shown as a sealed verification challenge on the claim slip to prevent false claims.</p>
         </div>
 
-        <!-- Photo Upload with Canvas Compression -->
+        <!-- Photo Upload with Client-Side Canvas Compression (max 800px, quality 0.72) -->
         <div>
           <label class="block text-xs font-bold text-ink mb-1">Photo Evidence <span class="font-normal text-ink-subtle">(optional, auto-compressed)</span></label>
-          <div id="photoDropzone" class="relative border-2 border-dashed border-paper-line hover:border-cobalt bg-paper-canvas/60 hover:bg-cobalt-soft/40 rounded-2xl p-4 text-center transition-colors cursor-pointer">
+          <div id="photoDropzone" class="relative border-2 border-dashed border-paper-line hover:border-ink bg-paper-canvas/60 hover:bg-paper-soft/70 rounded-2xl p-4 text-center transition-colors cursor-pointer">
             <input type="file" id="itemPhotoInput" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
             <div class="pointer-events-none flex flex-col items-center gap-1">
-              <svg class="w-6 h-6 text-cobalt" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <svg class="w-6 h-6 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25z" />
               </svg>
               <p class="text-xs font-bold text-ink">Click or drag a photo here</p>
-              <p class="font-mono text-[10px] text-ink-subtle">Resized to max 900px JPEG (0.75 quality)</p>
+              <p class="font-mono text-[10px] text-ink-subtle">Resized to max 800px JPEG (0.72 quality) for fast Drive upload</p>
             </div>
           </div>
 
           <div id="photoPreviewWrap" class="hidden mt-2 relative rounded-2xl overflow-hidden border border-paper-line bg-paper-soft">
             <img id="photoPreviewImg" src="" alt="Preview" class="w-full h-44 object-cover block" />
             <span id="photoMetaBadge" class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-ink/80 text-white font-mono text-[10px] font-semibold">Compressed</span>
-            <button type="button" id="removePhotoBtn" class="btn-spring absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-paper-card/95 text-ink hover:text-stamp-lost text-xs font-bold shadow-sm cursor-pointer">Remove</button>
+            <button type="button" id="removePhotoBtn" class="btn-spring absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-paper-card/95 text-ink hover:text-lost text-xs font-bold shadow-sm cursor-pointer">Remove</button>
           </div>
         </div>
 
         <!-- Student Name & Contact -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="contactNameInput" class="block text-xs font-bold text-ink mb-1">Student Name <span class="text-stamp-lost">*</span></label>
-            <input type="text" id="contactNameInput" maxlength="60" required placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card text-sm font-medium text-ink focus:outline-none focus:border-cobalt" />
+            <label for="contactNameInput" class="block text-xs font-bold text-ink mb-1">Student Name <span class="text-lost">*</span></label>
+            <input type="text" id="contactNameInput" maxlength="60" required placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card text-sm font-medium text-ink focus:outline-none focus:border-ink" />
           </div>
           <div>
-            <label for="contactInfoInput" class="block text-xs font-bold text-ink mb-1">Phone / Email <span class="text-stamp-lost">*</span></label>
-            <input type="text" id="contactInfoInput" maxlength="80" required placeholder="10-digit WhatsApp or email" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card text-sm font-medium text-ink focus:outline-none focus:border-cobalt" />
+            <label for="contactInfoInput" class="block text-xs font-bold text-ink mb-1">Phone / Email <span class="text-lost">*</span></label>
+            <input type="text" id="contactInfoInput" maxlength="80" required placeholder="10-digit WhatsApp or email" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card text-sm font-medium text-ink focus:outline-none focus:border-ink" />
           </div>
         </div>
 
         <!-- 4-Digit Manage PIN -->
         <div>
-          <label for="editPinInput" class="block text-xs font-bold text-ink mb-1">4-Digit Manage PIN <span class="text-stamp-lost">*</span></label>
-          <input type="text" id="editPinInput" inputmode="numeric" maxlength="4" required placeholder="e.g., 1234" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card font-mono text-sm tracking-widest font-bold text-ink placeholder:tracking-normal placeholder:font-sans placeholder:font-normal focus:outline-none focus:border-cobalt" />
+          <label for="managePinInput" class="block text-xs font-bold text-ink mb-1">4-Digit Manage PIN <span class="text-lost">*</span></label>
+          <input type="text" id="managePinInput" inputmode="numeric" maxlength="4" required placeholder="e.g., 1234" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line bg-paper-card font-mono text-sm tracking-widest font-bold text-ink placeholder:tracking-normal placeholder:font-sans placeholder:font-normal focus:outline-none focus:border-ink" />
           <p class="mt-1 text-[11px] text-ink-muted">Used to stamp this slip as Reunited or delete it later.</p>
         </div>
 
-        <p id="reportFormError" class="hidden text-xs font-bold text-stamp-lost bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></p>
+        <p id="reportFormError" class="hidden text-xs font-bold text-lost bg-lost-soft border border-lost/25 rounded-xl px-3.5 py-2.5"></p>
 
         <div class="pt-1 flex items-center justify-end gap-2.5">
           <button type="button" data-close-modal="reportModal" class="btn-spring px-4 py-2.5 rounded-xl bg-paper-soft hover:bg-paper-line text-ink-muted text-sm font-bold cursor-pointer">Cancel</button>
-          <button type="submit" id="submitReportBtn" class="btn-spring px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-dark text-white text-sm font-bold shadow-sm cursor-pointer min-w-[140px]">
+          <button type="submit" id="submitReportBtn" class="btn-spring inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-ink hover:bg-lost text-white text-sm font-bold shadow-sm cursor-pointer min-w-[148px]">
+            <span id="submitBtnSpinner" class="spinner hidden"></span>
             <span id="submitBtnText">Issue Claim Slip</span>
           </button>
         </div>
@@ -687,24 +687,22 @@
     </div>
   </div>
 
-  <!-- ==================== DEMO / SUPABASE INFO MODAL ==================== -->
+  <!-- ==================== STATUS INFO MODAL ==================== -->
   <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div data-close-modal="infoModal" class="fixed inset-0 bg-ink/55 backdrop-blur-[2px]"></div>
     <div class="modal-panel-anim relative z-10 w-full max-w-md bg-paper-card rounded-3xl border border-paper-line shadow-2xl p-6">
       <div class="flex items-start justify-between gap-3 mb-3">
         <div>
-          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-cobalt">BACKEND CONFIGURATION</div>
-          <h2 class="text-base font-extrabold text-ink">Demo Mode · Local Storage</h2>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-match-dark">ENVIRONMENT STATUS</div>
+          <h2 id="infoModalTitle" class="text-base font-extrabold text-ink">Preview Mode (Local)</h2>
         </div>
         <button type="button" data-close-modal="infoModal" class="w-8 h-8 rounded-full bg-paper-soft text-ink flex items-center justify-center cursor-pointer">✕</button>
       </div>
-      <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-3">
-        All demo claim slips are stored locally in your browser (Demo PIN: <strong class="font-mono text-ink">1234</strong>). To enable live campus-wide sync for free, paste your Supabase URL &amp; Anon Key into <code class="px-1.5 py-0.5 rounded bg-paper-soft font-mono text-xs text-ink">CONFIG</code>:
+      <p id="infoModalDesc" class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-4">
+        You are previewing CampusFind locally using browser storage (Demo PIN: <strong class="font-mono text-ink">1234</strong>). When pasted as <code class="px-1.5 py-0.5 rounded bg-paper-soft font-mono text-xs text-ink">Index.html</code> inside Google Apps Script, it automatically connects to your live Google Sheets &amp; Drive backend.
       </p>
-      <pre class="bg-ink text-paper-canvas rounded-2xl p-3.5 font-mono text-[11px] overflow-x-auto leading-relaxed mb-4"><code>SUPABASE_URL: "https://xyz.supabase.co",
-SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       <div class="flex justify-end">
-        <button type="button" data-close-modal="infoModal" class="btn-spring px-5 py-2 rounded-xl bg-cobalt text-white text-xs sm:text-sm font-bold cursor-pointer">Understood</button>
+        <button type="button" data-close-modal="infoModal" class="btn-spring px-5 py-2 rounded-xl bg-ink text-white text-xs sm:text-sm font-bold cursor-pointer">Got it</button>
       </div>
     </div>
   </div>
@@ -715,24 +713,17 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     // =========================================================================
-    // TOP-OF-SCRIPT CONFIG BLOCK (Edit for your college or live Supabase sync)
+    // GOOGLE APPS SCRIPT AUTO-DETECTION & CONSTANTS
     // =========================================================================
-    const CONFIG = {
-      COLLEGE_NAME: "IIIT Bhopal",
-      APP_NAME: "CampusFind",
-      SUPABASE_URL: "",
-      SUPABASE_ANON_KEY: "",
-      SUPABASE_TABLE: "items",
-      SUPABASE_BUCKET: "item-photos"
-    };
+    const IS_GAS = typeof google !== "undefined" && google.script && google.script.run;
 
     const CAMPUS_ZONES = [
       "All Zones",
       "Central Library",
-      "Academic Block",
-      "Hostel Block",
-      "Canteen",
-      "Computer Lab",
+      "Lecture Hall Complex",
+      "PNT Hostel",
+      "Main Campus",
+      "Canteen & Mess",
       "Sports Ground"
     ];
 
@@ -747,24 +738,23 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
     ];
 
     const ROLLING_PLACEHOLDERS = [
-      "Search 'Casio fx-991EX'...",
-      "Search 'AirPods in Library'...",
-      "Search 'Hostel keys'...",
-      "Search 'Water bottle at Canteen'..."
+      "Search 'AirPods'...",
+      "Search 'ID Card'...",
+      "Search 'Calculator'...",
+      "Search 'Keys'..."
     ];
 
-    const STORAGE_KEY = "campusfind_archival_v1";
-    const WATCHED_KEY = "campusfind_watched_v1";
+    const STORAGE_KEY = "campusfind_iiitb_gas_preview_v1";
+    const BOOSTED_KEY = "campusfind_iiitb_boosted_v1";
 
     const state = {
       items: [],
-      watchedIds: new Set(),
+      boostedIds: new Set(),
       activeZone: "All Zones",
       activeCategory: "All",
-      activeTab: "all", // all | lost | found | reunited | watched
+      activeTab: "all", // all | lost | found | reunited
       search: "",
-      isLive: false,
-      pendingPhoto: null,
+      pendingPhoto: null, // { dataUrl, sizeKB }
       placeholderIdx: 0,
       shimmerTimer: null
     };
@@ -805,7 +795,9 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
 
     function formatRelativeTime(iso) {
       if (!iso) return "Just now";
-      const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      const t = new Date(iso).getTime();
+      if (Number.isNaN(t)) return "Just now";
+      const diff = Math.max(0, Math.floor((Date.now() - t) / 1000));
       if (diff < 60) return "Just now";
       const m = Math.floor(diff / 60);
       if (m < 60) return `${m}m ago`;
@@ -834,10 +826,9 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       const el = document.createElement("div");
       const styles = {
         ink: "bg-ink text-paper-canvas",
-        cobalt: "bg-cobalt text-white",
-        found: "bg-stamp-found text-white",
-        lost: "bg-stamp-lost text-white",
-        reunited: "bg-stamp-reunited text-white"
+        lost: "bg-lost text-white",
+        found: "bg-found text-white",
+        match: "bg-match text-white"
       };
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 translate-y-3 opacity-0 ${styles[tone] || styles.ink}`;
       el.textContent = message;
@@ -846,42 +837,42 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       setTimeout(() => {
         el.classList.add("translate-y-3", "opacity-0");
         setTimeout(() => el.remove(), 300);
-      }, 3000);
+      }, 3200);
     }
 
     // =========================================================================
-    // ARCHITECTURAL LINE-ART SVG ILLUSTRATIONS PER CATEGORY
+    // BESPOKE MINIMAL SVG LINE-ART ILLUSTRATIONS PER CATEGORY
     // =========================================================================
     function getCategoryIllustration(category) {
       const map = {
         "Electronics": {
-          accent: "text-cobalt",
-          bg: "bg-blue-50/60",
+          accent: "text-ink",
+          bg: "bg-paper-soft/75",
           svg: `<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h2m4 0h0"/>`
         },
         "ID & Cards": {
-          accent: "text-sky-700",
-          bg: "bg-sky-50/60",
+          accent: "text-found",
+          bg: "bg-found-soft/60",
           svg: `<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.8-1.5 5.2-1.5 6 0M14 10h4.5M14 13.5h3"/>`
         },
         "Keys": {
-          accent: "text-amber-700",
-          bg: "bg-amber-50/60",
+          accent: "text-match-dark",
+          bg: "bg-match-soft/70",
           svg: `<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M18.5 4.5L21 7"/>`
         },
         "Books & Notes": {
-          accent: "text-rose-700",
-          bg: "bg-rose-50/60",
+          accent: "text-lost",
+          bg: "bg-lost-soft/65",
           svg: `<path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20M9 7.5h6M9 11h4"/>`
         },
         "Accessories": {
-          accent: "text-purple-700",
-          bg: "bg-purple-50/60",
+          accent: "text-ink",
+          bg: "bg-paper-soft/80",
           svg: `<circle cx="12" cy="12" r="5.5"/><path d="M9.5 3h5l.8 3.6M9.5 21h5l.8-3.6M12 9.5V12l1.8 1.2"/>`
         },
         "Bags & Bottles": {
-          accent: "text-emerald-700",
-          bg: "bg-emerald-50/60",
+          accent: "text-found",
+          bg: "bg-found-soft/60",
           svg: `<path d="M9 3h6v3l2 2.5V19a2 2 0 01-2 2H9a2 2 0 01-2-2V8.5L9 6V3z"/><path d="M7 12h10"/>`
         },
         "Other": {
@@ -893,8 +884,8 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       const cfg = map[category] || map["Other"];
       return `
         <div class="w-full h-full ${cfg.bg} relative flex flex-col items-center justify-center gap-2 select-none overflow-hidden">
-          <div class="absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(#121417 1px, transparent 1px), linear-gradient(90deg, #121417 1px, transparent 1px); background-size: 20px 20px;"></div>
-          <div class="relative z-10 w-16 h-16 rounded-2xl bg-paper-card/90 border border-paper-line shadow-xs flex items-center justify-center ${cfg.accent}">
+          <div class="absolute inset-0 opacity-[0.06]" style="background-image: linear-gradient(#141413 1px, transparent 1px), linear-gradient(90deg, #141413 1px, transparent 1px); background-size: 20px 20px;"></div>
+          <div class="relative z-10 w-16 h-16 rounded-2xl bg-paper-card/95 border border-paper-line shadow-xs flex items-center justify-center ${cfg.accent}">
             <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               ${cfg.svg}
             </svg>
@@ -905,9 +896,9 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
     }
 
     // =========================================================================
-    // BOOMERANG-INSPIRED SMART MATCH ENGINE
+    // SMART MATCH ENGINE (CATEGORY + OVERLAPPING KEYWORDS)
     // =========================================================================
-    const STOP_WORDS = new Set(["the", "and", "for", "with", "near", "from", "that", "this", "lost", "found", "case", "block", "room", "item", "black", "blue", "white"]);
+    const STOP_WORDS = new Set(["the", "and", "for", "with", "near", "from", "that", "this", "lost", "found", "block", "room", "item", "black", "blue", "white", "very", "please"]);
 
     function tokenize(text) {
       return String(text || "")
@@ -923,7 +914,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       const tokensA = new Set(tokenize(`${item.title} ${item.description}`));
 
       return state.items
-        .filter((other) => other.id !== item.id && other.status !== "resolved" && other.type === oppositeType)
+        .filter((other) => String(other.id) !== String(item.id) && other.status !== "resolved" && other.type === oppositeType)
         .map((other) => {
           const tokensB = tokenize(`${other.title} ${other.description}`);
           const shared = [...new Set(tokensB.filter((t) => tokensA.has(t)))];
@@ -936,10 +927,27 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
         .sort((a, b) => b.score - a.score);
     }
 
+    function getAllMatchPairs() {
+      const seen = new Set();
+      const pairs = [];
+      state.items
+        .filter((i) => i.status !== "resolved")
+        .forEach((item) => {
+          findSmartMatches(item).forEach((m) => {
+            const key = [item.id, m.other.id].sort().join("|");
+            if (!seen.has(key)) {
+              seen.add(key);
+              pairs.push({ a: item, b: m.other, score: m.score });
+            }
+          });
+        });
+      return pairs.sort((x, y) => y.score - x.score);
+    }
+
     // =========================================================================
-    // RUBBER STAMP SLAM + CANVAS CONFETTI CELEBRATION
+    // PHYSICAL RUBBER STAMP SLAM + CANVAS CONFETTI CELEBRATION
     // =========================================================================
-    function triggerStampCelebration(stampText, subText, colorHex = "#D97706") {
+    function triggerStampCelebration(stampText, subText, colorHex = "#137A56") {
       const overlay = document.getElementById("stampOverlay");
       const box = document.getElementById("stampBox");
       const main = document.getElementById("stampMainText");
@@ -956,7 +964,6 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       void box.offsetWidth;
       box.classList.add("animate-stamp-slam");
 
-      // Crisp Confetti Burst
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const canvas = document.getElementById("confettiCanvas");
         canvas.classList.remove("hidden");
@@ -964,7 +971,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
         canvas.height = window.innerHeight;
         const ctx = canvas.getContext("2d");
 
-        const colors = ["#2563EB", "#E11D48", "#059669", "#D97706", "#121417"];
+        const colors = ["#E04F26", "#137A56", "#D97706", "#141413", "#F6F5F0"];
         const particles = Array.from({ length: 85 }, () => ({
           x: canvas.width / 2 + (Math.random() - 0.5) * 120,
           y: canvas.height / 2,
@@ -1014,9 +1021,9 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
     }
 
     // =========================================================================
-    // CLIENT-SIDE CANVAS IMAGE COMPRESSION (MAX 900px, JPEG 0.75)
+    // CLIENT-SIDE CANVAS JPEG COMPRESSION (MAX 800px, QUALITY 0.72)
     // =========================================================================
-    function compressImage(file, maxW = 900, quality = 0.75) {
+    function compressImage(file, maxW = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
         if (!file || !file.type.startsWith("image/")) {
           return reject(new Error("Please select a valid image file."));
@@ -1040,10 +1047,8 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
             ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
             const dataUrl = c.toDataURL("image/jpeg", quality);
-            c.toBlob((blob) => {
-              if (!blob) return reject(new Error("Compression failed."));
-              resolve({ blob, dataUrl, sizeKB: Math.max(1, Math.round(blob.size / 1024)) });
-            }, "image/jpeg", quality);
+            const approxKB = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+            resolve({ dataUrl, sizeKB: approxKB });
           };
           img.src = e.target.result;
         };
@@ -1052,154 +1057,121 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
     }
 
     // =========================================================================
-    // PRE-SEEDED REALISTIC DEMO DATA (PIN: 1234, WITH SMART MATCH OVERLAP)
+    // SEED DATA FOR LOCAL PREVIEW MODE (6 IIIT BHOPAL ITEMS, PIN: 1234)
     // =========================================================================
     function getSeedItems() {
       const now = Date.now();
       const m = 60 * 1000;
       const h = 60 * m;
-      const today = new Date().toISOString().slice(0, 10);
       return [
         {
           id: "cf-106",
           case_id: "#CF-106",
-          created_at: new Date(now - 22 * m).toISOString(),
-          item_date: today,
+          created_at: new Date(now - 20 * m).toISOString(),
           type: "found",
           title: "AirPods Pro Charging Case (White)",
           category: "Electronics",
           location: "Central Library",
-          description: "Found a white Apple AirPods Pro case on the 2nd floor silent reading desk near the charging strip. Kept safely in my bag.",
-          verification_question: "What small emoji sticker is pasted inside the lid?",
+          description: "Found a white Apple AirPods Pro case on the 2nd floor silent reading desk near the charging strip. Kept safely with me.",
+          verification_question: "What small sticker is pasted inside the lid?",
           contact_name: "Demo Student",
           contact_info: "",
-          image_url: null,
-          status: "open",
-          watchers: 9,
-          edit_pin: "1234"
+          photo_url: "",
+          status: "active",
+          boosts: 9,
+          manage_pin: "1234"
         },
         {
           id: "cf-105",
           case_id: "#CF-105",
-          created_at: new Date(now - 48 * m).toISOString(),
-          item_date: today,
+          created_at: new Date(now - 45 * m).toISOString(),
           type: "lost",
           title: "Apple AirPods Pro Case",
           category: "Electronics",
           location: "Central Library",
-          description: "Left my AirPods Pro charging case on the library reading table while packing up before the 4 PM lecture. Really need it back!",
+          description: "Left my AirPods Pro charging case on the Central Library reading table while packing up before the 4 PM lecture.",
           verification_question: "",
           contact_name: "Demo Student",
           contact_info: "",
-          image_url: null,
-          status: "open",
-          watchers: 14,
-          edit_pin: "1234"
+          photo_url: "",
+          status: "active",
+          boosts: 14,
+          manage_pin: "1234"
         },
         {
           id: "cf-104",
           case_id: "#CF-104",
           created_at: new Date(now - 2 * h).toISOString(),
-          item_date: today,
           type: "lost",
           title: "Casio fx-991EX Scientific Calculator",
           category: "Electronics",
-          location: "Academic Block",
-          description: "Forgot my black Casio fx-991EX calculator on the second row bench in Room 204 after Digital Logic quiz. Has initials inside the cover.",
+          location: "Lecture Hall Complex",
+          description: "Forgot my black Casio fx-991EX calculator on the second row bench in LHC Room 204 after the Digital Logic quiz.",
           verification_question: "",
           contact_name: "Demo Student",
           contact_info: "",
-          image_url: null,
-          status: "open",
-          watchers: 6,
-          edit_pin: "1234"
+          photo_url: "",
+          status: "active",
+          boosts: 6,
+          manage_pin: "1234"
         },
         {
           id: "cf-103",
           case_id: "#CF-103",
           created_at: new Date(now - 4 * h).toISOString(),
-          item_date: today,
           type: "lost",
-          title: "Hostel Room Keys with Blue Keychain",
+          title: "PNT Hostel Room Keys with Blue Tag",
           category: "Keys",
-          location: "Canteen",
-          description: "Set of 2 silver room keys on a metallic ring with a blue silicone tag. Dropped near the canteen tea counter.",
+          location: "PNT Hostel",
+          description: "Set of 2 silver room keys on a metallic ring with a blue silicone tag. Dropped near the PNT Hostel entrance stairs.",
           verification_question: "",
           contact_name: "Demo Student",
           contact_info: "",
-          image_url: null,
-          status: "open",
-          watchers: 11,
-          edit_pin: "1234"
+          photo_url: "",
+          status: "active",
+          boosts: 11,
+          manage_pin: "1234"
         },
         {
           id: "cf-102",
           case_id: "#CF-102",
-          created_at: new Date(now - 6 * h).toISOString(),
-          item_date: today,
+          created_at: new Date(now - 7 * h).toISOString(),
           type: "found",
-          title: "Casio Vintage Digital Watch (Silver)",
-          category: "Accessories",
-          location: "Sports Ground",
-          description: "Picked up a silver Casio digital wristwatch near the basketball court bleachers after evening practice.",
-          verification_question: "Which side of the strap has a tiny scratch & what alarm time is set?",
+          title: "IIIT Bhopal Student ID Card",
+          category: "ID & Cards",
+          location: "Canteen & Mess",
+          description: "Found a student ID card with a navy lanyard left on the billing counter table at Canteen & Mess.",
+          verification_question: "What is the Scholar Number printed on the card?",
           contact_name: "Demo Student",
           contact_info: "",
-          image_url: null,
-          status: "open",
-          watchers: 4,
-          edit_pin: "1234"
+          photo_url: "",
+          status: "active",
+          boosts: 5,
+          manage_pin: "1234"
         },
         {
           id: "cf-101",
           case_id: "#CF-101",
-          created_at: new Date(now - 9 * h).toISOString(),
-          item_date: today,
-          type: "lost",
-          title: "Black ThinkPad 65W USB-C Charger",
-          category: "Electronics",
-          location: "Computer Lab",
-          description: "Left my Lenovo ThinkPad USB-C laptop charger plugged into workstation #18 in Computer Lab 2.",
-          verification_question: "",
-          contact_name: "Demo Student",
-          contact_info: "",
-          image_url: null,
-          status: "open",
-          watchers: 7,
-          edit_pin: "1234"
-        },
-        {
-          id: "cf-100",
-          case_id: "#CF-100",
           created_at: new Date(now - 26 * h).toISOString(),
-          item_date: today,
           type: "found",
           title: "Milton Thermosteel Water Bottle (1L)",
           category: "Bags & Bottles",
-          location: "Central Library",
-          description: "Matte black insulated water bottle left near the library entrance. Returned safely to the owner!",
+          location: "Sports Ground",
+          description: "Matte black insulated water bottle left near the basketball court bleachers. Returned safely to the owner!",
           verification_question: "What sticker is on the bottom?",
           contact_name: "Demo Student",
           contact_info: "",
-          image_url: null,
+          photo_url: "",
           status: "resolved",
-          watchers: 12,
-          edit_pin: "1234"
+          boosts: 12,
+          manage_pin: "1234"
         }
       ];
     }
 
     // =========================================================================
-    // STORAGE & DROP-IN SUPABASE ADAPTER (REST + STORAGE + RPC)
+    // DATA LAYER: GOOGLE APPS SCRIPT (google.script.run) + LOCAL PREVIEW FALLBACK
     // =========================================================================
-    function supabaseHeaders(extra = {}) {
-      return {
-        apikey: CONFIG.SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`,
-        ...extra
-      };
-    }
-
     function readLocalItems() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
@@ -1225,7 +1197,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       }
     }
 
-    function nextCaseId() {
+    function nextLocalCaseId() {
       const maxNum = state.items.reduce((max, item) => {
         const m = String(item.case_id || "").match(/(\d+)/);
         return m ? Math.max(max, parseInt(m[1], 10)) : max;
@@ -1233,186 +1205,225 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       return `#CF-${maxNum + 1}`;
     }
 
-    async function loadItems() {
-      if (!state.isLive) {
-        state.items = readLocalItems().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    function normalizeItem(raw, idx = 0) {
+      return {
+        id: String(raw.id ?? `item-${idx}`),
+        case_id: raw.case_id || `#CF-${100 + idx}`,
+        type: raw.type === "found" ? "found" : "lost",
+        title: raw.title || "Untitled Item",
+        category: raw.category || "Other",
+        location: raw.location || "Main Campus",
+        description: raw.description || "",
+        contact_name: raw.contact_name || "Student",
+        contact_info: raw.contact_info || "",
+        verification_question: raw.verification_question || "",
+        photo_url: raw.photo_url || "",
+        status: raw.status === "resolved" ? "resolved" : "active",
+        boosts: Number(raw.boosts || 0),
+        created_at: raw.created_at || new Date().toISOString(),
+        manage_pin: raw.manage_pin || ""
+      };
+    }
+
+    function loadItems() {
+      renderShimmers();
+
+      if (!IS_GAS) {
+        state.items = readLocalItems()
+          .map(normalizeItem)
+          .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
         renderAll();
         return;
       }
 
-      renderShimmers();
-      try {
-        const base = CONFIG.SUPABASE_URL.replace(/\/$/, "");
-        const res = await fetch(`${base}/rest/v1/${CONFIG.SUPABASE_TABLE}?select=*&order=created_at.desc`, {
-          headers: supabaseHeaders()
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const rows = await res.json();
-        state.items = Array.isArray(rows)
-          ? rows.map((r, i) => ({ ...r, case_id: r.case_id || `#CF-${100 + rows.length - i}` }))
-          : [];
-        renderAll();
-      } catch (err) {
-        console.warn("Supabase unreachable, falling back to Demo Mode:", err);
-        state.isLive = false;
-        updateModeBadge();
-        state.items = readLocalItems();
-        renderAll();
-        showToast("Live Sync unreachable — switched to Demo Mode.", "reunited");
-      }
+      google.script.run
+        .withSuccessHandler((resStr) => {
+          try {
+            const parsed = typeof resStr === "string" ? JSON.parse(resStr) : resStr;
+            const arr = Array.isArray(parsed) ? parsed : [];
+            state.items = arr
+              .map(normalizeItem)
+              .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            renderAll();
+          } catch (err) {
+            showToast("Failed to parse items from Google Sheets.", "lost");
+            renderAll();
+          }
+        })
+        .withFailureHandler((err) => {
+          showToast(err?.message || "Could not load items from Google Sheets.", "lost");
+          renderAll();
+        })
+        .getItems();
     }
 
-    async function createItem(payload, photo) {
-      const caseId = nextCaseId();
-      if (!state.isLive) {
-        const entry = {
-          id: `local-${Date.now()}`,
-          case_id: caseId,
-          created_at: new Date().toISOString(),
-          ...payload,
-          image_url: photo ? photo.dataUrl : null,
-          status: "open",
-          watchers: 1
-        };
-        const updated = [entry, ...state.items];
-        if (!writeLocalItems(updated)) return false;
-        state.items = updated;
-        renderAll();
-        return true;
-      }
+    function apiAddItem(payload) {
+      return new Promise((resolve, reject) => {
+        if (!IS_GAS) {
+          const entry = normalizeItem({
+            id: `local-${Date.now()}`,
+            case_id: nextLocalCaseId(),
+            created_at: new Date().toISOString(),
+            ...payload,
+            photo_url: payload.photo_base64 || "",
+            status: "active",
+            boosts: 1
+          });
+          const updated = [entry, ...state.items];
+          if (!writeLocalItems(updated)) return reject(new Error("Local storage is full."));
+          state.items = updated;
+          return resolve({ ok: true, item: entry });
+        }
 
-      const base = CONFIG.SUPABASE_URL.replace(/\/$/, "");
-      let imageUrl = null;
-      if (photo && photo.blob) {
-        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
-        const upRes = await fetch(`${base}/storage/v1/object/${CONFIG.SUPABASE_BUCKET}/${fileName}`, {
-          method: "POST",
-          headers: supabaseHeaders({ "Content-Type": "image/jpeg" }),
-          body: photo.blob
-        });
-        if (!upRes.ok) throw new Error("Photo upload failed.");
-        imageUrl = `${base}/storage/v1/object/public/${CONFIG.SUPABASE_BUCKET}/${fileName}`;
-      }
-
-      const res = await fetch(`${base}/rest/v1/${CONFIG.SUPABASE_TABLE}`, {
-        method: "POST",
-        headers: supabaseHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
-        body: JSON.stringify({ ...payload, case_id: caseId, image_url: imageUrl, status: "open", watchers: 1 })
+        google.script.run
+          .withSuccessHandler((resStr) => {
+            try {
+              const res = typeof resStr === "string" ? JSON.parse(resStr) : resStr;
+              if (res && res.ok) {
+                if (res.item) {
+                  state.items = [normalizeItem(res.item), ...state.items];
+                }
+                resolve(res);
+              } else {
+                reject(new Error(res?.error || "Could not save item."));
+              }
+            } catch {
+              reject(new Error("Invalid server response."));
+            }
+          })
+          .withFailureHandler((err) => reject(new Error(err?.message || "Google Apps Script error.")))
+          .addItem(JSON.stringify(payload));
       });
-      if (!res.ok) throw new Error("Could not save item to Supabase.");
-      await loadItems();
-      return true;
     }
 
-    async function resolveItemByPin(id, pin) {
-      const target = state.items.find((i) => String(i.id) === String(id));
-      if (!target) return false;
+    function apiMarkResolved(itemId, pinInput) {
+      return new Promise((resolve, reject) => {
+        if (!IS_GAS) {
+          const target = state.items.find((i) => String(i.id) === String(itemId));
+          if (!target) return reject(new Error("Item not found."));
+          if (String(target.manage_pin) !== String(pinInput)) return reject(new Error("Incorrect PIN. Try 1234 in Preview Mode."));
+          state.items = state.items.map((i) => (String(i.id) === String(itemId) ? { ...i, status: "resolved" } : i));
+          writeLocalItems(state.items);
+          return resolve({ ok: true });
+        }
 
-      if (!state.isLive) {
-        if (String(target.edit_pin) !== String(pin)) return false;
-        const updated = state.items.map((i) => (i.id === id ? { ...i, status: "resolved" } : i));
-        if (!writeLocalItems(updated)) return false;
-        state.items = updated;
-        renderAll();
-        return true;
-      }
-
-      const base = CONFIG.SUPABASE_URL.replace(/\/$/, "");
-      const res = await fetch(`${base}/rest/v1/rpc/mark_item_resolved`, {
-        method: "POST",
-        headers: supabaseHeaders({ "Content-Type": "application/json" }),
-        body: JSON.stringify({ p_item_id: id, p_pin: pin })
+        google.script.run
+          .withSuccessHandler((resStr) => {
+            try {
+              const res = typeof resStr === "string" ? JSON.parse(resStr) : resStr;
+              if (res && res.ok) {
+                state.items = state.items.map((i) => (String(i.id) === String(itemId) ? { ...i, status: "resolved" } : i));
+                resolve(res);
+              } else {
+                reject(new Error(res?.error || "Incorrect PIN."));
+              }
+            } catch {
+              reject(new Error("Invalid server response."));
+            }
+          })
+          .withFailureHandler((err) => reject(new Error(err?.message || "Failed to update item.")))
+          .markItemResolved(itemId, pinInput);
       });
-      if (!res.ok) throw new Error("RPC update failed.");
-      const ok = await res.json();
-      if (!ok) return false;
-      await loadItems();
-      return true;
     }
 
-    async function deleteItemByPin(id, pin) {
-      const target = state.items.find((i) => String(i.id) === String(id));
-      if (!target) return false;
+    function apiRemoveItem(itemId, pinInput) {
+      return new Promise((resolve, reject) => {
+        if (!IS_GAS) {
+          const target = state.items.find((i) => String(i.id) === String(itemId));
+          if (!target) return reject(new Error("Item not found."));
+          if (String(target.manage_pin) !== String(pinInput)) return reject(new Error("Incorrect PIN. Try 1234 in Preview Mode."));
+          state.items = state.items.filter((i) => String(i.id) !== String(itemId));
+          writeLocalItems(state.items);
+          return resolve({ ok: true });
+        }
 
-      if (!state.isLive) {
-        if (String(target.edit_pin) !== String(pin)) return false;
-        const updated = state.items.filter((i) => i.id !== id);
-        if (!writeLocalItems(updated)) return false;
-        state.items = updated;
-        renderAll();
-        return true;
-      }
-
-      const base = CONFIG.SUPABASE_URL.replace(/\/$/, "");
-      const res = await fetch(`${base}/rest/v1/rpc/remove_item`, {
-        method: "POST",
-        headers: supabaseHeaders({ "Content-Type": "application/json" }),
-        body: JSON.stringify({ p_item_id: id, p_pin: pin })
+        google.script.run
+          .withSuccessHandler((resStr) => {
+            try {
+              const res = typeof resStr === "string" ? JSON.parse(resStr) : resStr;
+              if (res && res.ok) {
+                state.items = state.items.filter((i) => String(i.id) !== String(itemId));
+                resolve(res);
+              } else {
+                reject(new Error(res?.error || "Incorrect PIN."));
+              }
+            } catch {
+              reject(new Error("Invalid server response."));
+            }
+          })
+          .withFailureHandler((err) => reject(new Error(err?.message || "Failed to delete item.")))
+          .removeItem(itemId, pinInput);
       });
-      if (!res.ok) throw new Error("RPC delete failed.");
-      const ok = await res.json();
-      if (!ok) return false;
-      await loadItems();
-      return true;
     }
 
-    function toggleWatchItem(id, btnEl) {
-      const target = state.items.find((i) => String(i.id) === String(id));
+    function handleBoostItem(itemId, btnEl) {
+      const target = state.items.find((i) => String(i.id) === String(itemId));
       if (!target) return;
-
-      const already = state.watchedIds.has(id);
-      if (already) {
-        state.watchedIds.delete(id);
-        target.watchers = Math.max(0, (target.watchers || 1) - 1);
-      } else {
-        state.watchedIds.add(id);
-        target.watchers = (target.watchers || 0) + 1;
+      if (state.boostedIds.has(String(itemId))) {
+        showToast("You're already keeping an eye out for this item.", "ink");
+        return;
       }
 
-      localStorage.setItem(WATCHED_KEY, JSON.stringify([...state.watchedIds]));
-      if (!state.isLive) writeLocalItems(state.items);
+      // Optimistic UI feedback
+      state.boostedIds.add(String(itemId));
+      localStorage.setItem(BOOSTED_KEY, JSON.stringify([...state.boostedIds]));
+      target.boosts = (target.boosts || 0) + 1;
 
       if (btnEl) {
         const countEl = btnEl.querySelector(".watch-count");
-        if (countEl) countEl.textContent = target.watchers;
-        btnEl.classList.toggle("bg-cobalt-soft", !already);
-        btnEl.classList.toggle("text-cobalt", !already);
-        btnEl.classList.toggle("border-cobalt/30", !already);
-        btnEl.classList.toggle("bg-paper-soft", already);
-        btnEl.classList.toggle("text-ink-muted", already);
-        btnEl.classList.toggle("border-paper-line", already);
+        if (countEl) countEl.textContent = target.boosts;
+        btnEl.classList.remove("bg-paper-soft", "text-ink-muted", "border-paper-line");
+        btnEl.classList.add("bg-match-soft", "text-match-dark", "border-match/40");
+        btnEl.classList.remove("animate-watch-pop");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("animate-watch-pop");
 
-        if (!already) {
-          btnEl.classList.remove("animate-watch-pop");
-          void btnEl.offsetWidth;
-          btnEl.classList.add("animate-watch-pop");
+        const ring = document.createElement("span");
+        ring.className = "radar-ring";
+        btnEl.appendChild(ring);
 
-          const ring = document.createElement("span");
-          ring.className = "radar-ring";
-          btnEl.appendChild(ring);
-
-          const plus = document.createElement("span");
-          plus.className = "float-plus-one";
-          plus.textContent = "+1";
-          btnEl.appendChild(plus);
-
-          setTimeout(() => { ring.remove(); plus.remove(); }, 650);
-        }
+        const plus = document.createElement("span");
+        plus.className = "float-plus-one";
+        plus.textContent = "+1";
+        btnEl.appendChild(plus);
+        setTimeout(() => { ring.remove(); plus.remove(); }, 650);
       }
-      renderTabCounts();
+
+      if (!IS_GAS) {
+        writeLocalItems(state.items);
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler((resStr) => {
+          try {
+            const res = typeof resStr === "string" ? JSON.parse(resStr) : resStr;
+            if (res && res.ok && typeof res.boosts === "number") {
+              target.boosts = res.boosts;
+              const countEl = btnEl?.querySelector(".watch-count");
+              if (countEl) countEl.textContent = res.boosts;
+            }
+          } catch {}
+        })
+        .withFailureHandler(() => {
+          showToast("Could not sync boost to Sheets.", "lost");
+        })
+        .boostItem(itemId);
     }
 
     // =========================================================================
     // RENDERERS
     // =========================================================================
     function renderTicker() {
-      const reunitedCount = state.items.filter((i) => i.status === "resolved").length;
+      const reunitedItems = state.items.filter((i) => i.status === "resolved");
+      const dynamicEntries = reunitedItems.slice(0, 4).map(
+        (i) => `✓ ${i.case_id} ${i.title} reunited at ${i.location}`
+      );
       const entries = [
-        `✦ 94% reunited within 48h · ${41 + reunitedCount}+ happy owners this semester`,
-        `✓ #CF-100 Milton Thermosteel Bottle reunited at Central Library`,
-        `✓ #CF-098 Student ID Card returned at Academic Block`,
-        `✓ #CF-094 Wireless Mouse reunited in Computer Lab`,
-        `⚡ Smart Match Engine active across ${CONFIG.COLLEGE_NAME}`
+        `✦ IIIT Bhopal Lost Property Desk · ${reunitedItems.length} reunited cases archived`,
+        ...dynamicEntries,
+        `⚡ Smart Match Engine active across Central Library, LHC & PNT Hostel`,
+        `✓ #CF-098 Student ID Card returned at Main Campus`
       ];
       const html = [...entries, ...entries]
         .map((txt) => `<span class="inline-flex items-center gap-2 whitespace-nowrap opacity-90">${escapeHtml(txt)}</span>`)
@@ -1443,26 +1454,19 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
             }"
           >
             <span class="relative flex h-2 w-2 shrink-0">
-              ${hasActivity ? `<span class="animate-ping absolute inline-flex h-full w-full rounded-full ${selected ? "bg-blue-400" : "bg-stamp-found"} opacity-75"></span>` : ""}
-              <span class="relative inline-flex rounded-full h-2 w-2 ${hasActivity ? (selected ? "bg-blue-400" : "bg-stamp-found") : "bg-ink-subtle/40"}"></span>
+              ${hasActivity ? `<span class="animate-ping absolute inline-flex h-full w-full rounded-full ${selected ? "bg-amber-400" : "bg-found"} opacity-75"></span>` : ""}
+              <span class="relative inline-flex rounded-full h-2 w-2 ${hasActivity ? (selected ? "bg-amber-400" : "bg-found") : "bg-ink-subtle/40"}"></span>
             </span>
             <span>${escapeHtml(zone)}</span>
-            <span class="font-mono text-[11px] px-1.5 py-0.2 rounded-full ${selected ? "bg-white/15 text-white" : "bg-paper-soft text-ink-muted"}">${count}</span>
+            <span class="font-mono text-[11px] px-1.5 rounded-full ${selected ? "bg-white/15 text-white" : "bg-paper-soft text-ink-muted"}">${count}</span>
           </button>
         `;
       }).join("");
 
-      // Update global smart match counter
-      const matchPairs = new Set();
-      activeItems.forEach((item) => {
-        findSmartMatches(item).forEach((m) => {
-          const key = [item.id, m.other.id].sort().join("|");
-          matchPairs.add(key);
-        });
-      });
+      const pairs = getAllMatchPairs();
       const badge = document.getElementById("smartMatchGlobalBadge");
-      if (matchPairs.size > 0) {
-        document.getElementById("smartMatchGlobalCount").textContent = matchPairs.size;
+      if (pairs.length > 0) {
+        document.getElementById("smartMatchGlobalCount").textContent = pairs.length;
         badge.classList.remove("hidden");
       } else {
         badge.classList.add("hidden");
@@ -1483,8 +1487,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
         all: state.items.filter((i) => i.status !== "resolved").length,
         lost: state.items.filter((i) => i.status !== "resolved" && i.type === "lost").length,
         found: state.items.filter((i) => i.status !== "resolved" && i.type === "found").length,
-        reunited: state.items.filter((i) => i.status === "resolved").length,
-        watched: state.items.filter((i) => state.watchedIds.has(i.id)).length
+        reunited: state.items.filter((i) => i.status === "resolved").length
       };
 
       document.querySelectorAll(".status-tab").forEach((btn) => {
@@ -1501,12 +1504,12 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
 
     function getStatusStampHtml(item) {
       if (item.status === "resolved") {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border border-stamp-reunited/40 bg-amber-50 text-stamp-reunited font-mono text-[10px] font-bold uppercase tracking-wider">REUNITED ✓</span>`;
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border border-found/40 bg-found-soft text-found font-mono text-[10px] font-bold uppercase tracking-wider">REUNITED ✓</span>`;
       }
       if (item.type === "found") {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border border-stamp-found/40 bg-emerald-50 text-stamp-found font-mono text-[10px] font-bold uppercase tracking-wider">FOUND</span>`;
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border border-found/40 bg-found-soft text-found font-mono text-[10px] font-bold uppercase tracking-wider">FOUND</span>`;
       }
-      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border border-stamp-lost/40 bg-rose-50 text-stamp-lost font-mono text-[10px] font-bold uppercase tracking-wider">LOST</span>`;
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md border border-lost/40 bg-lost-soft text-lost font-mono text-[10px] font-bold uppercase tracking-wider">LOST</span>`;
     }
 
     function getFilteredItems() {
@@ -1516,7 +1519,6 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
         if (state.activeTab === "lost" && (item.status === "resolved" || item.type !== "lost")) return false;
         if (state.activeTab === "found" && (item.status === "resolved" || item.type !== "found")) return false;
         if (state.activeTab === "reunited" && item.status !== "resolved") return false;
-        if (state.activeTab === "watched" && !state.watchedIds.has(item.id)) return false;
 
         if (state.activeZone !== "All Zones" && item.location !== state.activeZone) return false;
         if (state.activeCategory !== "All" && item.category !== state.activeCategory) return false;
@@ -1551,7 +1553,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
               <div class="h-3 w-full rounded shimmer"></div>
               <div class="h-3 w-2/3 rounded shimmer"></div>
               <div class="pt-3 border-t border-paper-line flex justify-between">
-                <div class="h-7 w-24 rounded-lg shimmer"></div>
+                <div class="h-7 w-28 rounded-lg shimmer"></div>
                 <div class="h-4 w-20 rounded shimmer"></div>
               </div>
             </div>
@@ -1583,10 +1585,10 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
 
       grid.innerHTML = filtered
         .map((item, idx) => {
-          const safeImg = isSafeImg(item.image_url) ? escapeHtml(item.image_url) : null;
+          const safeImg = isSafeImg(item.photo_url) ? escapeHtml(item.photo_url) : null;
           const matches = findSmartMatches(item);
           const topMatch = matches[0] || null;
-          const isWatched = state.watchedIds.has(item.id);
+          const isBoosted = state.boostedIds.has(String(item.id));
           const delay = Math.min(idx * 45, 270);
 
           return `
@@ -1597,13 +1599,13 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
             >
               <div class="ticket-glint"></div>
 
-              <!-- Ticket Header: Case ID + Status Stamp -->
+              <!-- Ticket Header: Case ID + Smart Match + Status -->
               <div class="px-4 py-2.5 border-b border-paper-line/80 bg-paper-canvas/40 flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-bold text-ink tracking-tight">${escapeHtml(item.case_id)}</span>
                 <div class="flex items-center gap-1.5">
                   ${
                     topMatch
-                      ? `<button type="button" data-compare-a="${escapeHtml(item.id)}" data-compare-b="${escapeHtml(topMatch.other.id)}" class="smart-match-btn btn-spring inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cobalt-soft hover:bg-cobalt text-cobalt hover:text-white border border-cobalt/25 font-mono text-[10px] font-bold transition-colors cursor-pointer" title="Compare potential match">
+                      ? `<button type="button" data-compare-a="${escapeHtml(item.id)}" data-compare-b="${escapeHtml(topMatch.other.id)}" class="smart-match-btn btn-spring inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-match-soft hover:bg-match text-match-dark hover:text-white border border-match/30 font-mono text-[10px] font-bold transition-colors cursor-pointer" title="Compare potential match">
                           ⚡ Match
                         </button>`
                       : ""
@@ -1612,7 +1614,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
                 </div>
               </div>
 
-              <!-- Visual Evidence Area -->
+              <!-- Photo or Minimal Line-Art Illustration -->
               <div class="relative aspect-[16/10] w-full overflow-hidden bg-paper-soft">
                 ${
                   safeImg
@@ -1621,13 +1623,13 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
                 }
                 ${
                   item.verification_question
-                    ? `<span class="absolute bottom-2.5 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper-card/95 border border-paper-line text-[10px] font-mono font-semibold text-stamp-found shadow-xs">🔒 Verification Sealed</span>`
+                    ? `<span class="absolute bottom-2.5 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper-card/95 border border-paper-line text-[10px] font-mono font-semibold text-found shadow-xs">🔒 Verification Sealed</span>`
                     : ""
                 }
               </div>
 
               <!-- Perforated Tear-Line with Semicircular Side Notches -->
-              <div class="ticket-divider my-0"></div>
+              <div class="ticket-divider"></div>
 
               <!-- Claim Stub Body -->
               <div class="p-4 flex-1 flex flex-col">
@@ -1636,7 +1638,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
                   <span class="shrink-0">${escapeHtml(formatRelativeTime(item.created_at))}</span>
                 </div>
 
-                <h3 class="text-base font-extrabold text-ink group-hover:text-cobalt transition-colors line-clamp-1">
+                <h3 class="text-base font-extrabold text-ink group-hover:text-lost transition-colors line-clamp-1">
                   ${escapeHtml(item.title)}
                 </h3>
 
@@ -1644,20 +1646,20 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
                   ${escapeHtml(item.description)}
                 </p>
 
-                <!-- Stub Footer: Eyes On Button + Barcode Strip -->
+                <!-- Stub Footer: Boost Button + Barcode -->
                 <div class="mt-4 pt-3 border-t border-paper-line/80 flex items-center justify-between gap-2">
                   <button
                     type="button"
-                    data-watch-id="${escapeHtml(item.id)}"
+                    data-boost-id="${escapeHtml(item.id)}"
                     class="watch-btn btn-spring relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer ${
-                      isWatched
-                        ? "bg-cobalt-soft text-cobalt border-cobalt/30"
-                        : "bg-paper-soft text-ink-muted border-paper-line hover:border-cobalt/40 hover:text-cobalt"
+                      isBoosted
+                        ? "bg-match-soft text-match-dark border-match/40"
+                        : "bg-paper-soft text-ink-muted border-paper-line hover:border-match/40 hover:text-match-dark"
                     }"
                   >
                     <span>👁</span>
                     <span>Keep an eye out</span>
-                    <span class="watch-count font-mono font-bold">${item.watchers || 0}</span>
+                    <span class="watch-count font-mono font-bold">${item.boosts || 0}</span>
                   </button>
 
                   <div class="barcode-strip shrink-0" aria-hidden="true"></div>
@@ -1726,11 +1728,11 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
             <p class="text-xs sm:text-sm text-ink-muted mt-2.5 leading-relaxed">${escapeHtml(item.description)}</p>
           </div>
           <div class="pt-3 border-t border-paper-line flex items-center justify-between gap-2">
-            <div class="text-xs">
-              <div class="font-bold text-ink">${escapeHtml(item.contact_name)}</div>
-              <div class="font-mono text-[11px] text-cobalt">${escapeHtml(item.contact_info)}</div>
+            <div class="text-xs min-w-0">
+              <div class="font-bold text-ink truncate">${escapeHtml(item.contact_name)}</div>
+              <div class="font-mono text-[11px] text-lost truncate">${escapeHtml(item.contact_info)}</div>
             </div>
-            <button type="button" data-open-detail="${escapeHtml(item.id)}" class="btn-spring px-3 py-1.5 rounded-xl bg-paper-soft hover:bg-ink hover:text-white text-xs font-bold text-ink cursor-pointer transition-colors">
+            <button type="button" data-open-detail="${escapeHtml(item.id)}" class="btn-spring shrink-0 px-3 py-1.5 rounded-xl bg-paper-soft hover:bg-ink hover:text-white text-xs font-bold text-ink cursor-pointer transition-colors">
               Open Slip →
             </button>
           </div>
@@ -1742,9 +1744,9 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
           ${renderMiniSlip(a)}
           ${renderMiniSlip(b)}
         </div>
-        <div class="mt-4 rounded-2xl bg-cobalt-soft border border-cobalt/20 p-3.5 text-xs text-ink flex items-center gap-2.5">
+        <div class="mt-4 rounded-2xl bg-match-soft border border-match/30 p-3.5 text-xs text-ink flex items-center gap-2.5">
           <span class="text-base">⚡</span>
-          <span>Matched by overlapping category &amp; keywords. Reach out via WhatsApp or contact details on either slip to verify ownership!</span>
+          <span>Matched by overlapping category &amp; keywords. Open either slip to verify ownership and connect via WhatsApp!</span>
         </div>
       `;
 
@@ -1759,19 +1761,23 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
     }
 
     // =========================================================================
-    // ITEM DETAIL MODAL (CLAIM SLIP VIEW)
+    // ITEM DETAIL MODAL
     // =========================================================================
     function openDetailModal(id) {
       const item = state.items.find((i) => String(i.id) === String(id));
       if (!item) return;
 
-      const safeImg = isSafeImg(item.image_url) ? escapeHtml(item.image_url) : null;
+      const safeImg = isSafeImg(item.photo_url) ? escapeHtml(item.photo_url) : null;
       const mobile = extractIndianMobile(item.contact_info);
       const matches = findSmartMatches(item);
       const topMatch = matches[0] || null;
       const isResolved = item.status === "resolved";
-      const waMsg = encodeURIComponent(
-        `Hi ${item.contact_name}, regarding ${item.case_id} (${item.type.toUpperCase()}: "${item.title}") on ${CONFIG.APP_NAME} ${CONFIG.COLLEGE_NAME}. Let's connect!`
+
+      const directWaMsg = encodeURIComponent(
+        `Hi ${item.contact_name}, regarding ${item.case_id} (${item.type.toUpperCase()}: "${item.title}") on CampusFind — IIIT Bhopal. Let's connect!`
+      );
+      const groupShareMsg = encodeURIComponent(
+        `🔍 *${item.type.toUpperCase()} ON CAMPUS* (${item.case_id})\n*Item:* ${item.title}\n*Zone:* ${item.location}\n*Details:* ${item.description}\n*Contact:* ${item.contact_name} (${item.contact_info})\n— Shared via CampusFind IIIT Bhopal`
       );
 
       document.getElementById("detailModalBody").innerHTML = `
@@ -1792,12 +1798,12 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
           <!-- Smart Match Banner -->
           ${
             topMatch
-              ? `<div class="rounded-2xl bg-cobalt-soft border border-cobalt/25 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              ? `<div class="rounded-2xl bg-match-soft border border-match/30 p-3.5 flex flex-wrap items-center justify-between gap-3">
                   <div class="text-xs text-ink">
-                    <div class="font-mono font-bold text-cobalt uppercase text-[10px] tracking-wider">⚡ Possible Smart Match Found</div>
+                    <div class="font-mono font-bold text-match-dark uppercase text-[10px] tracking-wider">⚡ Possible Smart Match Found</div>
                     <div class="font-bold mt-0.5">${escapeHtml(topMatch.other.case_id)} · ${escapeHtml(topMatch.other.title)}</div>
                   </div>
-                  <button type="button" id="detailCompareBtn" class="btn-spring px-3 py-1.5 rounded-xl bg-cobalt text-white text-xs font-bold cursor-pointer">
+                  <button type="button" id="detailCompareBtn" class="btn-spring px-3 py-1.5 rounded-xl bg-match hover:bg-match-dark text-white text-xs font-bold cursor-pointer">
                     Compare Side-by-Side
                   </button>
                 </div>`
@@ -1823,25 +1829,36 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
           <!-- Sealed Ownership Verification Challenge -->
           ${
             item.verification_question
-              ? `<div class="rounded-2xl bg-emerald-50/70 border border-stamp-found/30 p-4 space-y-1">
-                  <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-stamp-found">🔒 Sealed Ownership Verification Challenge</div>
+              ? `<div class="rounded-2xl bg-found-soft border border-found/30 p-4 space-y-1">
+                  <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-found">🔒 Sealed Ownership Verification Challenge</div>
                   <p class="text-sm font-bold text-ink">&ldquo;${escapeHtml(item.verification_question)}&rdquo;</p>
-                  <p class="text-[11px] text-ink-muted">Be ready to answer this when contacting the finder to confirm ownership.</p>
+                  <p class="text-[11px] text-ink-muted">Be ready to answer this hidden detail when contacting the finder.</p>
                 </div>`
               : ""
           }
 
-          <!-- Direct Contact & Share Actions -->
+          <!-- Safety Verification Tip -->
+          <div class="rounded-xl bg-paper-soft border border-paper-line px-3.5 py-2.5 text-xs text-ink-muted flex items-start gap-2">
+            <span>🛡️</span>
+            <span><strong>Safety Tip:</strong> Always verify ownership details before handover and meet at a public spot like the Central Library or Canteen.</span>
+          </div>
+
+          <!-- Contact & WhatsApp Actions -->
           <div class="rounded-2xl bg-paper-canvas border border-paper-line p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <div>
+              <div class="min-w-0">
                 <div class="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">Filed By</div>
-                <div class="text-sm font-extrabold text-ink">${escapeHtml(item.contact_name)}</div>
-                <div class="font-mono text-xs font-bold text-cobalt break-all">${escapeHtml(item.contact_info)}</div>
+                <div class="text-sm font-extrabold text-ink truncate">${escapeHtml(item.contact_name)}</div>
+                <div class="font-mono text-xs font-bold text-lost break-all">${escapeHtml(item.contact_info)}</div>
               </div>
-              <button type="button" id="shareSlipBtn" class="btn-spring px-3 py-2 rounded-xl bg-paper-card hover:bg-paper-soft border border-paper-line text-xs font-bold text-ink cursor-pointer">
-                Share Claim Card
-              </button>
+              <a
+                href="https://wa.me/?text=${groupShareMsg}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-spring shrink-0 px-3 py-2 rounded-xl bg-paper-card hover:bg-paper-soft border border-paper-line text-xs font-bold text-ink"
+              >
+                Share to WhatsApp
+              </a>
             </div>
 
             <div class="flex flex-wrap gap-2">
@@ -1850,7 +1867,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
               </button>
               ${
                 mobile
-                  ? `<a href="https://wa.me/91${mobile}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-spring flex-1 text-center px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold shadow-sm">
+                  ? `<a href="https://wa.me/91${mobile}?text=${directWaMsg}" target="_blank" rel="noopener noreferrer" class="btn-spring flex-1 text-center px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold shadow-sm">
                       Chat on WhatsApp
                     </a>`
                   : ""
@@ -1858,39 +1875,32 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
             </div>
           </div>
 
-          <!-- Claim Ticket Mini-Tag Preview -->
-          <div class="rounded-xl border border-dashed border-paper-line bg-paper-canvas/50 px-3.5 py-2.5 flex items-center justify-between">
-            <div class="font-mono text-[10px] text-ink-muted">
-              <div class="font-bold text-ink">${escapeHtml(item.case_id)} · ${escapeHtml(CONFIG.COLLEGE_NAME.toUpperCase())}</div>
-              <div>FILED ${escapeHtml(item.item_date || "TODAY")} · ${escapeHtml(item.location.toUpperCase())}</div>
-            </div>
-            <div class="barcode-strip"></div>
-          </div>
-
-          <!-- Owner Management Drawer -->
+          <!-- Manage Ticket Drawer -->
           <details class="group rounded-2xl border border-paper-line bg-paper-card">
             <summary class="px-4 py-3 text-xs sm:text-sm font-bold text-ink flex items-center justify-between cursor-pointer list-none select-none hover:bg-paper-canvas/60 rounded-2xl">
-              <span>🔐 Owner Controls (Mark Reunited / Delete)</span>
+              <span>🔐 Manage Ticket (Mark Reunited / Delete)</span>
               <svg class="w-4 h-4 text-ink-subtle group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
             </summary>
             <div class="px-4 pb-4 pt-2 border-t border-paper-line space-y-3">
               <p class="text-xs text-ink-muted">
-                Enter your 4-digit Manage PIN.${!state.isLive ? ` <strong class="font-mono text-cobalt">(Demo PIN: 1234)</strong>` : ""}
+                Enter your 4-digit Manage PIN.${!IS_GAS ? ` <strong class="font-mono text-lost">(Preview PIN: 1234)</strong>` : ""}
               </p>
-              <input type="password" id="managePinInput" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line font-mono text-sm tracking-widest font-bold focus:outline-none focus:border-cobalt" />
-              <p id="manageErr" class="hidden text-xs font-bold text-stamp-lost"></p>
+              <input type="password" id="detailPinInput" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-paper-line font-mono text-sm tracking-widest font-bold focus:outline-none focus:border-ink" />
+              <p id="manageErr" class="hidden text-xs font-bold text-lost"></p>
               <div class="flex flex-wrap gap-2">
                 ${
                   !isResolved
-                    ? `<button type="button" id="markReunitedBtn" class="btn-spring flex-1 px-4 py-2.5 rounded-xl bg-stamp-reunited hover:brightness-105 text-white text-xs sm:text-sm font-bold cursor-pointer">
-                        Mark as Reunited ✓
+                    ? `<button type="button" id="markReunitedBtn" class="btn-spring flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-found hover:bg-found-dark text-white text-xs sm:text-sm font-bold cursor-pointer">
+                        <span class="spinner hidden" id="reunitedSpinner"></span>
+                        <span>Mark as Reunited ✓</span>
                       </button>`
                     : ""
                 }
-                <button type="button" id="deletePostBtn" class="btn-spring flex-1 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-stamp-lost border border-rose-200 text-xs sm:text-sm font-bold cursor-pointer">
-                  Delete Post
+                <button type="button" id="deletePostBtn" class="btn-spring flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-lost-soft hover:bg-lost hover:text-white text-lost border border-lost/25 text-xs sm:text-sm font-bold cursor-pointer transition-colors">
+                  <span class="spinner hidden" id="deleteSpinner"></span>
+                  <span>Delete Post</span>
                 </button>
               </div>
             </div>
@@ -1898,7 +1908,6 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
         </div>
       `;
 
-      // Wire Detail Modal Events
       const cmpBtn = document.getElementById("detailCompareBtn");
       if (cmpBtn && topMatch) {
         cmpBtn.addEventListener("click", () => openMatchModal(item.id, topMatch.other.id));
@@ -1915,14 +1924,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
         }
       });
 
-      document.getElementById("shareSlipBtn").addEventListener("click", () => {
-        const alertText = `📌 *${CONFIG.APP_NAME} · ${CONFIG.COLLEGE_NAME}*\nCase: ${item.case_id} [${item.type.toUpperCase()}]\nItem: ${item.title}\nZone: ${item.location}\nDetails: ${item.description}\nContact: ${item.contact_name} (${item.contact_info})`;
-        if (copyText(alertText)) {
-          showToast("WhatsApp-ready Claim Card copied!", "cobalt");
-        }
-      });
-
-      const pinEl = document.getElementById("managePinInput");
+      const pinEl = document.getElementById("detailPinInput");
       const errEl = document.getElementById("manageErr");
       pinEl.addEventListener("input", () => {
         pinEl.value = pinEl.value.replace(/\D/g, "").slice(0, 4);
@@ -1938,42 +1940,47 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
             errEl.classList.remove("hidden");
             return;
           }
+          const sp = document.getElementById("reunitedSpinner");
+          reunitedBtn.disabled = true;
+          sp.classList.remove("hidden");
           try {
-            const ok = await resolveItemByPin(item.id, pin);
-            if (ok) {
-              closeModal("detailModal");
-              triggerStampCelebration("REUNITED ✓", `${item.case_id} marked reunited!`, "#D97706");
-              showToast(`${item.case_id} stamped as Reunited!`, "reunited");
-            } else {
-              errEl.textContent = "Incorrect PIN. Try again.";
-              errEl.classList.remove("hidden");
-            }
+            await apiMarkResolved(item.id, pin);
+            closeModal("detailModal");
+            renderAll();
+            triggerStampCelebration("REUNITED", `${item.case_id} marked reunited!`, "#137A56");
+            showToast(`${item.case_id} stamped as Reunited!`, "found");
           } catch (err) {
-            errEl.textContent = err.message;
+            errEl.textContent = err.message || "Could not update item.";
             errEl.classList.remove("hidden");
+          } finally {
+            reunitedBtn.disabled = false;
+            sp.classList.add("hidden");
           }
         });
       }
 
-      document.getElementById("deletePostBtn").addEventListener("click", async () => {
+      const delBtn = document.getElementById("deletePostBtn");
+      delBtn.addEventListener("click", async () => {
         const pin = pinEl.value.trim();
         if (!/^\d{4}$/.test(pin)) {
           errEl.textContent = "Please enter a valid 4-digit PIN.";
           errEl.classList.remove("hidden");
           return;
         }
+        const sp = document.getElementById("deleteSpinner");
+        delBtn.disabled = true;
+        sp.classList.remove("hidden");
         try {
-          const ok = await deleteItemByPin(item.id, pin);
-          if (ok) {
-            closeModal("detailModal");
-            showToast(`${item.case_id} removed from registry.`, "ink");
-          } else {
-            errEl.textContent = "Incorrect PIN. Try again.";
-            errEl.classList.remove("hidden");
-          }
+          await apiRemoveItem(item.id, pin);
+          closeModal("detailModal");
+          renderAll();
+          showToast(`${item.case_id} deleted from registry.`, "ink");
         } catch (err) {
-          errEl.textContent = err.message;
+          errEl.textContent = err.message || "Could not delete item.";
           errEl.classList.remove("hidden");
+        } finally {
+          delBtn.disabled = false;
+          sp.classList.add("hidden");
         }
       });
 
@@ -1993,14 +2000,14 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
 
       if (type === "found") {
         slider.style.transform = "translateX(100%)";
-        slider.classList.replace("bg-stamp-lost", "bg-stamp-found");
+        slider.classList.replace("bg-lost", "bg-found");
         foundBtn.classList.replace("text-ink-muted", "text-white");
         lostBtn.classList.replace("text-white", "text-ink-muted");
-        tip.textContent = "Hold back one small visual detail and add an Ownership Verification Question below.";
+        tip.textContent = "Hold back one small visual detail and add a Hidden Detail Question below.";
         verifWrap.classList.remove("hidden");
       } else {
         slider.style.transform = "translateX(0%)";
-        slider.classList.replace("bg-stamp-found", "bg-stamp-lost");
+        slider.classList.replace("bg-found", "bg-lost");
         lostBtn.classList.replace("text-ink-muted", "text-white");
         foundBtn.classList.replace("text-white", "text-ink-muted");
         tip.textContent = "Include unique marks, colors, or exact room details so finders can verify it's yours.";
@@ -2018,7 +2025,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
     async function handlePhotoFile(file) {
       if (!file) return;
       try {
-        const res = await compressImage(file, 900, 0.75);
+        const res = await compressImage(file, 800, 0.72);
         state.pendingPhoto = res;
         document.getElementById("photoPreviewImg").src = res.dataUrl;
         document.getElementById("photoMetaBadge").textContent = `Compressed · ${res.sizeKB} KB`;
@@ -2031,7 +2038,6 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
 
     function openReportModal() {
       document.getElementById("reportForm").reset();
-      document.getElementById("itemDateInput").value = new Date().toISOString().slice(0, 10);
       clearPendingPhoto();
       setReportType("lost");
       document.getElementById("reportFormError").classList.add("hidden");
@@ -2070,7 +2076,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
           textEl.textContent = ROLLING_PLACEHOLDERS[state.placeholderIdx];
           textEl.classList.remove("placeholder-exit");
           textEl.classList.add("placeholder-enter");
-        }, 260);
+        }, 240);
       }, 2800);
     }
 
@@ -2094,15 +2100,18 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       const shortTxt = document.getElementById("modeTextShort");
       const resetDemoBtn = document.getElementById("resetDemoBtn");
 
-      if (state.isLive) {
-        dot.className = "w-2 h-2 rounded-full bg-stamp-found shrink-0";
-        txt.textContent = "Live Sync";
+      if (IS_GAS) {
+        dot.className = "w-2 h-2 rounded-full bg-found shrink-0";
+        txt.textContent = "Live · Google Sheets";
         shortTxt.textContent = "Live";
         resetDemoBtn.classList.add("hidden");
+        document.getElementById("infoModalTitle").textContent = "Live · Google Sheets";
+        document.getElementById("infoModalDesc").textContent =
+          "Connected live to your Google Sheets database and Google Drive photo folder via Google Apps Script.";
       } else {
-        dot.className = "w-2 h-2 rounded-full bg-stamp-reunited animate-pulse shrink-0";
-        txt.textContent = "Demo Mode · Local";
-        shortTxt.textContent = "Demo";
+        dot.className = "w-2 h-2 rounded-full bg-match animate-pulse shrink-0";
+        txt.textContent = "Preview Mode (Local)";
+        shortTxt.textContent = "Preview";
         resetDemoBtn.classList.remove("hidden");
       }
     }
@@ -2111,13 +2120,6 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
     // INITIALIZATION
     // =========================================================================
     function initApp() {
-      document.title = `${CONFIG.APP_NAME} — ${CONFIG.COLLEGE_NAME} · Lost & Found Registry`;
-      document.getElementById("headerAppName").textContent = CONFIG.APP_NAME;
-      document.getElementById("headerCollegeName").textContent = `${CONFIG.COLLEGE_NAME} · Lost & Found`;
-      document.getElementById("heroCollegeInline").textContent = CONFIG.COLLEGE_NAME;
-      document.getElementById("footerCollege").textContent = CONFIG.COLLEGE_NAME;
-
-      // Populate Category Selects
       const catFilter = document.getElementById("categoryFilterSelect");
       const catInput = document.getElementById("itemCategoryInput");
       CATEGORIES.forEach((c) => {
@@ -2125,27 +2127,27 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
         catInput.insertAdjacentHTML("beforeend", `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`);
       });
 
-      // Populate Zone Select in Report Form
       const zoneInput = document.getElementById("itemZoneInput");
       CAMPUS_ZONES.filter((z) => z !== "All Zones").forEach((z) => {
         zoneInput.insertAdjacentHTML("beforeend", `<option value="${escapeHtml(z)}">${escapeHtml(z)}</option>`);
       });
 
-      // Restore Watched IDs
       try {
-        const saved = JSON.parse(localStorage.getItem(WATCHED_KEY) || "[]");
-        if (Array.isArray(saved)) state.watchedIds = new Set(saved);
+        const saved = JSON.parse(localStorage.getItem(BOOSTED_KEY) || "[]");
+        if (Array.isArray(saved)) state.boostedIds = new Set(saved.map(String));
       } catch {}
 
-      state.isLive = Boolean(CONFIG.SUPABASE_URL.trim() && CONFIG.SUPABASE_ANON_KEY.trim());
       updateModeBadge();
 
-      // Mode Badge Click
-      document.getElementById("modeBadgeBtn").addEventListener("click", () => {
-        if (!state.isLive) openModal("infoModal");
+      document.getElementById("modeBadgeBtn").addEventListener("click", () => openModal("infoModal"));
+
+      // Smart Match Global Pill -> Opens top match pair
+      document.getElementById("smartMatchGlobalBadge").addEventListener("click", () => {
+        const pairs = getAllMatchPairs();
+        if (pairs.length > 0) openMatchModal(pairs[0].a.id, pairs[0].b.id);
       });
 
-      // Zone Radar Click
+      // Zone Radar
       document.getElementById("zoneRadarStrip").addEventListener("click", (e) => {
         const pill = e.target.closest(".zone-pill");
         if (!pill) return;
@@ -2162,7 +2164,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       });
       window.addEventListener("resize", positionElasticTabPill);
 
-      // Category Dropdown
+      // Category Filter
       catFilter.addEventListener("change", (e) => {
         state.activeCategory = e.target.value;
         renderAllWithShimmer();
@@ -2194,17 +2196,16 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       document.getElementById("resetAllFiltersBtn").addEventListener("click", resetFilters);
       document.getElementById("emptyResetBtn").addEventListener("click", resetFilters);
 
-      // Reset Demo Data
+      // Reset Demo
       document.getElementById("resetDemoBtn").addEventListener("click", () => {
         localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(WATCHED_KEY);
-        state.watchedIds.clear();
-        state.items = readLocalItems();
-        renderAllWithShimmer();
-        showToast("Demo registry restored.", "cobalt");
+        localStorage.removeItem(BOOSTED_KEY);
+        state.boostedIds.clear();
+        loadItems();
+        showToast("Preview data restored.", "match");
       });
 
-      // Grid Delegation: Smart Match Compare, Watch Toggle, Card Detail
+      // Grid Delegation
       document.getElementById("ticketsGrid").addEventListener("click", (e) => {
         const matchBtn = e.target.closest(".smart-match-btn");
         if (matchBtn) {
@@ -2212,10 +2213,10 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
           openMatchModal(matchBtn.dataset.compareA, matchBtn.dataset.compareB);
           return;
         }
-        const watchBtn = e.target.closest(".watch-btn");
-        if (watchBtn) {
+        const boostBtn = e.target.closest(".watch-btn");
+        if (boostBtn) {
           e.stopPropagation();
-          toggleWatchItem(watchBtn.dataset.watchId, watchBtn);
+          handleBoostItem(boostBtn.dataset.boostId, boostBtn);
           return;
         }
         const card = e.target.closest(".ticket-card");
@@ -2226,7 +2227,7 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       document.getElementById("magneticReportBtn").addEventListener("click", openReportModal);
       document.getElementById("emptyReportBtn").addEventListener("click", openReportModal);
 
-      // Mobile Bottom Dock
+      // Mobile Bottom Navigation Bar (Browse, Report +, Matches, Reunited)
       document.querySelectorAll(".dock-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const action = btn.dataset.dock;
@@ -2234,12 +2235,17 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
             openReportModal();
             return;
           }
-          if (action === "zones") {
-            document.getElementById("zonesSection").scrollIntoView({ behavior: "smooth", block: "start" });
+          if (action === "matches") {
+            const pairs = getAllMatchPairs();
+            if (pairs.length > 0) {
+              openMatchModal(pairs[0].a.id, pairs[0].b.id);
+            } else {
+              showToast("No active Smart Matches right now.", "ink");
+            }
             return;
           }
-          if (action === "watched") {
-            state.activeTab = "watched";
+          if (action === "reunited") {
+            state.activeTab = "reunited";
             renderAllWithShimmer();
             window.scrollTo({ top: 0, behavior: "smooth" });
             return;
@@ -2262,13 +2268,13 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       ["dragenter", "dragover"].forEach((ev) =>
         dropzone.addEventListener(ev, (e) => {
           e.preventDefault();
-          dropzone.classList.add("border-cobalt", "bg-cobalt-soft/60");
+          dropzone.classList.add("border-ink", "bg-paper-soft");
         })
       );
       ["dragleave", "drop"].forEach((ev) =>
         dropzone.addEventListener(ev, (e) => {
           e.preventDefault();
-          dropzone.classList.remove("border-cobalt", "bg-cobalt-soft/60");
+          dropzone.classList.remove("border-ink", "bg-paper-soft");
         })
       );
       dropzone.addEventListener("drop", (e) => {
@@ -2276,9 +2282,9 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
       });
       document.getElementById("removePhotoBtn").addEventListener("click", clearPendingPhoto);
 
-      const editPin = document.getElementById("editPinInput");
-      editPin.addEventListener("input", () => {
-        editPin.value = editPin.value.replace(/\D/g, "").slice(0, 4);
+      const pinInput = document.getElementById("managePinInput");
+      pinInput.addEventListener("input", () => {
+        pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 4);
       });
 
       document.getElementById("reportForm").addEventListener("submit", async (e) => {
@@ -2292,12 +2298,12 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
           title: document.getElementById("itemTitleInput").value.trim(),
           category: document.getElementById("itemCategoryInput").value,
           location: document.getElementById("itemZoneInput").value,
-          item_date: document.getElementById("itemDateInput").value,
           description: document.getElementById("itemDescInput").value.trim(),
-          verification_question: type === "found" ? document.getElementById("verificationQuestionInput").value.trim() : "",
           contact_name: document.getElementById("contactNameInput").value.trim(),
           contact_info: document.getElementById("contactInfoInput").value.trim(),
-          edit_pin: editPin.value.trim()
+          verification_question: type === "found" ? document.getElementById("verificationQuestionInput").value.trim() : "",
+          photo_base64: state.pendingPhoto ? state.pendingPhoto.dataUrl : "",
+          manage_pin: pinInput.value.trim()
         };
 
         if (!payload.title || !payload.description || !payload.contact_name || !payload.contact_info) {
@@ -2305,30 +2311,32 @@ SUPABASE_ANON_KEY: "your-anon-key"</code></pre>
           errBox.classList.remove("hidden");
           return;
         }
-        if (!/^\d{4}$/.test(payload.edit_pin)) {
+        if (!/^\d{4}$/.test(payload.manage_pin)) {
           errBox.textContent = "Please enter a 4-digit numeric Manage PIN.";
           errBox.classList.remove("hidden");
           return;
         }
 
         const btn = document.getElementById("submitReportBtn");
+        const sp = document.getElementById("submitBtnSpinner");
         const txt = document.getElementById("submitBtnText");
         btn.disabled = true;
+        sp.classList.remove("hidden");
         txt.textContent = "Filing...";
+
         try {
-          const ok = await createItem(payload, state.pendingPhoto);
-          if (ok) {
-            closeModal("reportModal");
-            state.activeTab = "all";
-            resetFilters();
-            triggerStampCelebration("SLIP FILED ✓", "Your claim slip is live on the registry", "#2563EB");
-            showToast("Claim slip published!", "cobalt");
-          }
+          await apiAddItem(payload);
+          closeModal("reportModal");
+          state.activeTab = "all";
+          resetFilters();
+          triggerStampCelebration("FILED", "Your claim slip is live on the registry", "#E04F26");
+          showToast("Claim slip published!", "found");
         } catch (err) {
           errBox.textContent = err.message || "Could not file claim slip.";
           errBox.classList.remove("hidden");
         } finally {
           btn.disabled = false;
+          sp.classList.add("hidden");
           txt.textContent = "Issue Claim Slip";
         }
       });
